@@ -8,6 +8,8 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 
 ## Unreleased
 
+## 2026.12.1 — 2026-12-11
+
 The data is licensed CC BY 4.0, every identifier gets a public page, and each release is archived on Zenodo with a DOI. No identifier is added or retired.
 
 ### Register
