@@ -49,7 +49,7 @@ Meanwhile the register is hard to find and hard to cite. A search engine indexes
 
 ## Consequences
 
-- **A Zenodo record cannot be withdrawn.** Zenodo keeps every archived edition permanently. If a source later objects, the register can remove rows from later editions and take pages down, but the archived editions stay. Git history and the existing releases already had this property; a DOI makes it deliberate.
+- **A Zenodo record is hard to withdraw.** Its owner can delete a record within 30 days of publishing it. After that, Zenodo removes a record only on a justified request, such as a copyright claim, though the owner can still restrict access to its files ([Zenodo's help on managing records](https://help.zenodo.org/docs/deposit/manage-records/)). Copies made in the meantime stay out. If a source later objects, the register can remove rows from later editions and take pages down, and would have to ask Zenodo about the archived ones. Git history and the existing releases are already hard to recall; a DOI makes that deliberate.
 - The answer to Q24 does not rest on permission from the Bigg's sheet's maintainer. It rests on the judgement that facts rearranged, re-identified and credited are not the sheet. If the sheet's maintainer disagrees, that reopens this record.
 - SalishSea.io's rights policy still words D-21 as it did. Whether D-21 should now say what "wholesale as a product" excludes is SalishSea.io's to decide.
 - [Q9](https://github.com/salish-sea/animals/issues/6), whether some animal or name should not be public at all, is still open with its owner. A page reveals nothing the repository does not, but it is easier to find.

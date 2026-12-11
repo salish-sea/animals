@@ -59,7 +59,6 @@ GLOBAL = "https://w3id.org/salish-sea/animals/"
 REPO = "https://github.com/salish-sea/animals"
 BASE_URL = "https://salish-sea.github.io/animals/"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
-LATEST = f"{REPO}/releases/latest/download/"
 NCBI = "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id="
 
 # Where a compact identifier from a crosswalk can be looked up. A prefix not listed here
@@ -412,8 +411,14 @@ DESCRIPTION = (
 
 def dataset_jsonld(base_url: str, tag: str, doi_: str | None) -> dict:
     """The register as a schema.org Dataset, for dataset search engines (ADR-0029)."""
+    # A page built from a release tag offers that edition's files, so the files match the
+    # version the page states even after a newer release. A build from any other commit
+    # has no release of its own, so it offers the newest one.
+    released = re.fullmatch(r"\d{4}\.\d{2}\.\d+", tag)
+    downloads = f"{REPO}/releases/" + (f"download/{tag}/" if released else "latest/download/")
+
     def download(name: str, media_type: str) -> dict:
-        return {"@type": "DataDownload", "contentUrl": LATEST + name,
+        return {"@type": "DataDownload", "contentUrl": downloads + name,
                 "encodingFormat": media_type}
     doc = {
         "@context": "https://schema.org",

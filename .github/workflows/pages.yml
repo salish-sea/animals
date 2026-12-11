@@ -8,7 +8,13 @@ name: pages
 on:
   push:
     tags: ['[0-9][0-9][0-9][0-9].[0-9][0-9].*']
+  # A manual run redeploys a released edition. It takes a tag, so that it can never
+  # publish unreleased rows from main (ADR-0027: the pages are built from a release tag).
   workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to build the pages from, such as 2026.12.1
+        required: true
 
 permissions:
   contents: read
@@ -29,6 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
           # The pages name the edition, which they read from `git describe --tags`.
           fetch-depth: 0
           fetch-tags: true
