@@ -87,8 +87,9 @@ bin/import_taxonomy.py
                 an excerpt, not something we curate. See ADR-0022.
 bin/build_pages.py
                 Writes a static page for every identifier, describing its entity
-                in words and in Darwin Core terms, into build/pages. Not yet
-                deployed. See ADR-0027.
+                in words and in Darwin Core terms, into build/pages. A workflow
+                deploys them to GitHub Pages on each release. See ADR-0027
+                and ADR-0029.
 dist/           Generated derived views. Never hand-edited.
 ```
 
@@ -221,11 +222,22 @@ never be force-pushed or rebased.
 Documentation, schema, and code: [CC BY 4.0](LICENSE) and MIT respectively, per
 [LICENSE](LICENSE).
 
-**The data is a separate question and is not yet settled.** Rows derived from external
-catalogues carry their source in `data/sources.tsv`, where `license_status` is
-`not-yet-requested` for every catalogue we mirror rows from. Redistribution permission has not been
-discussed with the Center for Whale Research, MERS, or finwave. Nothing here should be
-redistributed as a dataset until that is resolved.
+**The data is CC BY 4.0 too**
+([ADR-0029](decisions/0029-the-data-is-cc-by-and-the-register-is-published.md)). The licence
+covers what this repository's contributors made: the identifiers, the arrangement, the
+derived groups and the notes. It claims nothing over the facts, and grants no rights in any
+source's own catalogue. Every row names its source, and
+[`data/sources.tsv`](data/sources.tsv) says what was taken from each one and on what
+footing. `bin/validate.py` refuses a row that cites a source whose `license_status` is not
+`cleared` or `n/a`. When you show a fact from the register, please keep its source with it.
+
+## Citing and browsing
+
+Every identifier has a page at <https://salish-sea.github.io/animals/>, built from the
+newest release. Each release is also archived on [Zenodo](https://zenodo.org/), which gives
+that edition a DOI. [`CITATION.cff`](CITATION.cff) says how to cite the register, and GitHub
+shows it under "Cite this repository". The DOI will be added there after the first archived
+release.
 
 ## Origins
 

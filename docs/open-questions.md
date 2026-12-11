@@ -39,7 +39,6 @@ Filter: [`informatics-review`](https://github.com/salish-sea/animals/issues?q=is
 | # | Question | Owner | Discussion |
 |---|----------|-------|------------|
 | Q8 | Who is the named editor, and who reviews the domain content? | P. Abrahamsen, S. Veirs | [#5](https://github.com/salish-sea/animals/issues/5) |
-| Q24 | Does releasing the register republish the Bigg's sheet? | P. Abrahamsen | [#15](https://github.com/salish-sea/animals/issues/15) |
 
 ## Answered
 
@@ -336,6 +335,19 @@ See [ADR-0006](../decisions/0006-valid-time-in-data-assertion-time-in-git.md), s
 So "unconfirmed" was never a missing modality — it was a missing *entity*. The register's
 only remaining contribution is a warning, now in [scope.md](scope.md): a biophony bout may
 be about no animal at all, so the absence of tags is not the absence of animals.
+
+### Q24 — Does releasing the register republish the Bigg's sheet?
+**Resolved 2026-12-11. No**
+([#15](https://github.com/salish-sea/animals/issues/15),
+[ADR-0029](../decisions/0029-the-data-is-cc-by-and-the-register-is-published.md)). The
+register takes facts from the sheet and arranges them itself: its own identifiers, matrilines
+the import derives, and rows from other sources beside them. It never reads the sheet's
+"Story Behind the Nickname" column, and it credits the sheet on every row and every page.
+
+Two things followed from the answer. The data is now licensed CC BY 4.0, and the pages
+[ADR-0027](../decisions/0027-darwin-core-organisms-not-a-checklist.md) built are public.
+The answer does not rest on permission from the sheet's maintainer, and an objection from
+them would reopen it.
 
 ### Q25 — Who else can cut a release, and what makes that safe?
 **Resolved 2026-08-09. No one else, for now**

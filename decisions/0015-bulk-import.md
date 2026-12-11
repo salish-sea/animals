@@ -71,8 +71,10 @@ None of them is obviously right:
 uncopyrightable and freely usable. The "Story Behind the Nickname" column is creative prose
 and **the script never reads it**. The sheet's maintainer is credited in `sources.tsv`, and
 naming provenance rides on each nickname's note. D-21 also says the sheet is not to be
-republished wholesale as a product — whether a release artefact of this register crosses
-that line is [Q24](../docs/open-questions.md), and it is unresolved.
+republished wholesale as a product. Whether a release of this register does so was
+[Q24](../docs/open-questions.md), and
+[ADR-0029](0029-the-data-is-cc-by-and-the-register-is-published.md) answered on 2026-12-11
+that it does not.
 
 ## Implementation
 
