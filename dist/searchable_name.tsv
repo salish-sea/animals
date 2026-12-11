@@ -633,7 +633,7 @@ SSA:0003028	K20s	preferred	en	K20s	group	matriline	0
 SSA:0003029	K22s	preferred	en	K22s	group	matriline	0	
 SSA:0003030	K27s	preferred	en	K27s	group	matriline	0	
 SSA:0003031	K28s	preferred	en	K28s	group	matriline	0	
-SSA:0003032	K36s	preferred	en	K36s	group	matriline	0	
+SSA:0003032	K36s	preferred	en	K36s	group	matriline	1	
 SSA:0003033	L2s	preferred	en	L2s	group	matriline	0	
 SSA:0003034	L3s	preferred	en	L3s	group	matriline	0	
 SSA:0003035	L4s	preferred	en	L4s	group	matriline	0	
@@ -668,6 +668,7 @@ SSA:0003063	L91s	preferred	en	L91s	group	matriline	0
 SSA:0003064	L94s	preferred	en	L94s	group	matriline	0	
 SSA:0003065	L103s	preferred	en	L103s	group	matriline	0	
 SSA:0003066	L119s	preferred	en	L119s	group	matriline	0	
+SSA:0003067	K43s	preferred	en	K43s	group	matriline	0	
 SSA:0010000	AM3	hidden	en	T002B	individual		0	
 SSA:0010000	Pedder	common	en	T002B	individual		0	
 SSA:0010000	T002B	preferred	en	T002B	individual		0	

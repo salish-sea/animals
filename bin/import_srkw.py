@@ -57,10 +57,9 @@ INDIVIDUAL_BLOCK = 20000
 # (ADR-0023, judgement 6). Keyed by (NOAA designation, what is disputed).
 DISAGREEMENTS = {
     ("K047", "mother"): (
-        "The Puget Sound Institute (C. Dunagan, 27 July 2026, \"Annual census could "
-        "show an increase of two killer whales among southern residents\") names K43 "
-        "Saturna as the likely mother, unconfirmed; the calf has been seen travelling "
-        "with both K36 and K43."),
+        "The Center for Whale Research's 2026 census names K43, not K36, as K47's "
+        "mother. The register follows it in a curator's row (issue #60), which this "
+        "script leaves alone, so this note is written only if that row is removed."),
 }
 
 
@@ -358,6 +357,15 @@ def main():
     mem_curated = [m for m in mem if m["member_id"] in curated]
     mem = [m for m in mem if m["member_id"] not in curated]
 
+    # A matriline that deprecations.tsv has retired is not given a matriarch again. K36s
+    # was retired when the Center for Whale Research revised K47's mother from K36 to K43
+    # (issue #60), which left K36 heading no line; she moved into her own mother's line,
+    # and a matriarch must belong to the line named for her (ADR-0024). NOAA still names
+    # K36 as K47's mother, so without this the script would add K36s's matriarch row on
+    # every run and the validator would reject it.
+    retired = {r["entity_id"] for r in read_tsv("deprecations")[1]}
+    mat = [m for m in mat if m["matriline_id"] not in retired]
+
     out = {
         "membership": merge("membership", mem, ("member_id", "group_id"), "member_id"),
         "parentage": merge("parentage", par, ("child_id", "role"), "child_id"),
@@ -373,8 +381,7 @@ def main():
     # which is the register's assertion-time axis (ADR-0006), and in status.tsv's
     # `recorded`.
     src_hdr, sources = tables["sources"]
-    sources = [s for s in sources if s["source_id"] != SOURCE]
-    sources.append({
+    noaa_row = {
         "source_id": SOURCE,
         "name": "NOAA NWFSC Southern Resident census (srkw-status, orca.csv)",
         "url": f"https://github.com/noaa-nwfsc/srkw-status/blob/{PIN}/orca.csv",
@@ -389,7 +396,13 @@ def main():
                  "GPL-3 covers its code, not these facts. Assessed as D-22 in "
                  "salishsea-io/docs/rights-policy.md section 7.2. Imported by "
                  "bin/import_srkw.py (ADR-0023)."),
-    })
+    }
+    # Replaced where it stands, so that a re-run does not move it to the end of the file
+    # and leave a diff each time a curator has added a source after it.
+    if any(s["source_id"] == SOURCE for s in sources):
+        sources = [noaa_row if s["source_id"] == SOURCE else s for s in sources]
+    else:
+        sources.append(noaa_row)
 
     # Drift: a row this script wrote from an earlier snapshot that the current one no
     # longer produces. Appending would leave both the old claim and the new one, and

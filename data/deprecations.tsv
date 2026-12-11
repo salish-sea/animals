@@ -1,2 +1,3 @@
 entity_id	reason	replaced_by	consider	date	source_id	note
 SSA:0000001	merged	SSA:0000010		2026-08-29	EDITORS	One thing entered at two ranks. Q1 settled that Southern Resident is a community within the resident ecotype, not an ecotype itself, so the ecotype row merges into the community it duplicated. Substitution is safe: both identifiers always denoted the same animals.
+SSA:0003032	erroneous		SSA:0003025	2026-12-11	EDITORS	K36s was derived from NOAA's attribution of K47 to K36. The Center for Whale Research, which runs the census, revised K47's mother to K43, so K36 has no recorded calf and heads no line. K36 is a member of her mother's line, K14s.

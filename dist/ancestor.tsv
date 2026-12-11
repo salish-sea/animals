@@ -964,6 +964,13 @@ SSA:0003066	SSA:0000022	3	L pod	group	pod
 SSA:0003066	SSA:0000900	7	Orcinus orca	taxon	
 SSA:0003066	SSA:0003038	2	L11s	group	matriline
 SSA:0003066	SSA:0003058	1	L77s	group	matriline
+SSA:0003067	SSA:0000003	6	Resident	group	ecotype
+SSA:0003067	SSA:0000010	5	Southern Resident	group	community
+SSA:0003067	SSA:0000011	4	J clan	group	clan
+SSA:0003067	SSA:0000021	3	K pod	group	pod
+SSA:0003067	SSA:0000900	7	Orcinus orca	taxon	
+SSA:0003067	SSA:0003019	2	K4s	group	matriline
+SSA:0003067	SSA:0003023	1	K12s	group	matriline
 SSA:0010000	SSA:0000002	2	Bigg's	group	ecotype
 SSA:0010000	SSA:0000900	3	Orcinus orca	taxon	
 SSA:0010000	SSA:0002000	1	T002s	group	matriline
@@ -3468,15 +3475,14 @@ SSA:0020093	SSA:0000900	8	Orcinus orca	taxon
 SSA:0020093	SSA:0003018	2	K3s	group	matriline
 SSA:0020093	SSA:0003021	3	K8s	group	matriline
 SSA:0020093	SSA:0003026	1	K16s	group	matriline
-SSA:0020094	SSA:0000003	8	Resident	group	ecotype
-SSA:0020094	SSA:0000010	7	Southern Resident	group	community
-SSA:0020094	SSA:0000011	6	J clan	group	clan
-SSA:0020094	SSA:0000021	5	K pod	group	pod
-SSA:0020094	SSA:0000900	9	Orcinus orca	taxon	
-SSA:0020094	SSA:0003018	3	K3s	group	matriline
-SSA:0020094	SSA:0003021	4	K8s	group	matriline
-SSA:0020094	SSA:0003025	2	K14s	group	matriline
-SSA:0020094	SSA:0003032	1	K36s	group	matriline
+SSA:0020094	SSA:0000003	7	Resident	group	ecotype
+SSA:0020094	SSA:0000010	6	Southern Resident	group	community
+SSA:0020094	SSA:0000011	5	J clan	group	clan
+SSA:0020094	SSA:0000021	4	K pod	group	pod
+SSA:0020094	SSA:0000900	8	Orcinus orca	taxon	
+SSA:0020094	SSA:0003018	2	K3s	group	matriline
+SSA:0020094	SSA:0003021	3	K8s	group	matriline
+SSA:0020094	SSA:0003025	1	K14s	group	matriline
 SSA:0020095	SSA:0000003	6	Resident	group	ecotype
 SSA:0020095	SSA:0000010	5	Southern Resident	group	community
 SSA:0020095	SSA:0000011	4	J clan	group	clan
@@ -3516,13 +3522,14 @@ SSA:0020100	SSA:0000900	8	Orcinus orca	taxon
 SSA:0020100	SSA:0003018	2	K3s	group	matriline
 SSA:0020100	SSA:0003021	3	K8s	group	matriline
 SSA:0020100	SSA:0003025	1	K14s	group	matriline
-SSA:0020101	SSA:0000003	6	Resident	group	ecotype
-SSA:0020101	SSA:0000010	5	Southern Resident	group	community
-SSA:0020101	SSA:0000011	4	J clan	group	clan
-SSA:0020101	SSA:0000021	3	K pod	group	pod
-SSA:0020101	SSA:0000900	7	Orcinus orca	taxon	
-SSA:0020101	SSA:0003019	2	K4s	group	matriline
-SSA:0020101	SSA:0003023	1	K12s	group	matriline
+SSA:0020101	SSA:0000003	7	Resident	group	ecotype
+SSA:0020101	SSA:0000010	6	Southern Resident	group	community
+SSA:0020101	SSA:0000011	5	J clan	group	clan
+SSA:0020101	SSA:0000021	4	K pod	group	pod
+SSA:0020101	SSA:0000900	8	Orcinus orca	taxon	
+SSA:0020101	SSA:0003019	3	K4s	group	matriline
+SSA:0020101	SSA:0003023	2	K12s	group	matriline
+SSA:0020101	SSA:0003067	1	K43s	group	matriline
 SSA:0020102	SSA:0000003	8	Resident	group	ecotype
 SSA:0020102	SSA:0000010	7	Southern Resident	group	community
 SSA:0020102	SSA:0000011	6	J clan	group	clan
@@ -3547,15 +3554,14 @@ SSA:0020104	SSA:0000011	3	J clan	group	clan
 SSA:0020104	SSA:0000021	2	K pod	group	pod
 SSA:0020104	SSA:0000900	6	Orcinus orca	taxon	
 SSA:0020104	SSA:0003027	1	K18s	group	matriline
-SSA:0020105	SSA:0000003	8	Resident	group	ecotype
-SSA:0020105	SSA:0000010	7	Southern Resident	group	community
-SSA:0020105	SSA:0000011	6	J clan	group	clan
-SSA:0020105	SSA:0000021	5	K pod	group	pod
-SSA:0020105	SSA:0000900	9	Orcinus orca	taxon	
-SSA:0020105	SSA:0003018	3	K3s	group	matriline
-SSA:0020105	SSA:0003021	4	K8s	group	matriline
-SSA:0020105	SSA:0003025	2	K14s	group	matriline
-SSA:0020105	SSA:0003032	1	K36s	group	matriline
+SSA:0020105	SSA:0000003	7	Resident	group	ecotype
+SSA:0020105	SSA:0000010	6	Southern Resident	group	community
+SSA:0020105	SSA:0000011	5	J clan	group	clan
+SSA:0020105	SSA:0000021	4	K pod	group	pod
+SSA:0020105	SSA:0000900	8	Orcinus orca	taxon	
+SSA:0020105	SSA:0003019	3	K4s	group	matriline
+SSA:0020105	SSA:0003023	2	K12s	group	matriline
+SSA:0020105	SSA:0003067	1	K43s	group	matriline
 SSA:0020106	SSA:0000003	4	Resident	group	ecotype
 SSA:0020106	SSA:0000010	3	Southern Resident	group	community
 SSA:0020106	SSA:0000011	2	J clan	group	clan
@@ -4319,11 +4325,14 @@ SSA:0020222	SSA:0000030	2	J17s	group	matriline
 SSA:0020222	SSA:0000900	8	Orcinus orca	taxon	
 SSA:0020222	SSA:0003001	3	J5s	group	matriline
 SSA:0020222	SSA:0003012	1	J35s	group	matriline
-SSA:0020223	SSA:0000003	4	Resident	group	ecotype
-SSA:0020223	SSA:0000010	3	Southern Resident	group	community
-SSA:0020223	SSA:0000011	2	J clan	group	clan
-SSA:0020223	SSA:0000022	1	L pod	group	pod
-SSA:0020223	SSA:0000900	5	Orcinus orca	taxon	
+SSA:0020223	SSA:0000003	7	Resident	group	ecotype
+SSA:0020223	SSA:0000010	6	Southern Resident	group	community
+SSA:0020223	SSA:0000011	5	J clan	group	clan
+SSA:0020223	SSA:0000022	4	L pod	group	pod
+SSA:0020223	SSA:0000900	8	Orcinus orca	taxon	
+SSA:0020223	SSA:0003041	3	L21s	group	matriline
+SSA:0020223	SSA:0003051	2	L47s	group	matriline
+SSA:0020223	SSA:0003063	1	L91s	group	matriline
 SSA:0020224	SSA:0000003	4	Resident	group	ecotype
 SSA:0020224	SSA:0000010	3	Southern Resident	group	community
 SSA:0020224	SSA:0000011	2	J clan	group	clan

@@ -90,7 +90,7 @@ SSA:0020101	SSA:0020070	mother	NOAA-NWFSC
 SSA:0020102	SSA:0020085	mother	NOAA-NWFSC	
 SSA:0020103	SSA:0020078	mother	NOAA-NWFSC	
 SSA:0020104	SSA:0020076	mother	NOAA-NWFSC	
-SSA:0020105	SSA:0020094	mother	NOAA-NWFSC	The Puget Sound Institute (C. Dunagan, 27 July 2026, "Annual census could show an increase of two killer whales among southern residents") names K43 Saturna as the likely mother, unconfirmed; the calf has been seen travelling with both K36 and K43.
+SSA:0020105	SSA:0020101	mother	CWR	The Center for Whale Research (CWR) first thought K47's mother was K36 and revised it to K43. Its 2026 census press release says "Calves K47 (female, mother K43)" (https://sanjuanjournal.com/2026/10/20/center-for-whale-research-reports-2026-census-of-southern-resident-killer-whales/), and its 2026 narrative report says "While initially observed associating with K36, subsequent observations have indicated that this calf's mother is K43." (https://pugetsoundinstitute.org/wp-content/uploads/2026/10/2026-Orca-Survey-Narrative-Report67.pdf). NOAA's census file, last changed in January 2026, still names K36. Orca Network names K43. The attribution rests on association, and no genetic result or nursing observation is reported. NOAA's value was K36.
 SSA:0020115	SSA:0020117	mother	NOAA-NWFSC	
 SSA:0020119	SSA:0020125	mother	NOAA-NWFSC	
 SSA:0020122	SSA:0020120	mother	NOAA-NWFSC	
@@ -184,6 +184,7 @@ SSA:0020219	SSA:0020212	mother	NOAA-NWFSC
 SSA:0020220	SSA:0020187	mother	NOAA-NWFSC	
 SSA:0020221	SSA:0020183	mother	NOAA-NWFSC	
 SSA:0020222	SSA:0000101	mother	ORCANETWORK	
+SSA:0020223	SSA:0020184	mother	CWR	The Center for Whale Research's 2026 census press release says "L130 (sex unknown, mother L91)" (https://sanjuanjournal.com/2026/10/20/center-for-whale-research-reports-2026-census-of-southern-resident-killer-whales/), and its 2026 narrative report says the attribution relied on observations of the calf nursing from L91 (https://pugetsoundinstitute.org/wp-content/uploads/2026/10/2026-Orca-Survey-Narrative-Report67.pdf). Orca Network still gives the mother as unknown. L130 is not in NOAA's census file at the pinned commit.
 SSA:0010002	SSA:0010001	mother	BIGGS-SHEET	Read off the designation: T002C1 is named as a calf of T002C. The sheet states no parentage (ADR-0028).
 SSA:0010003	SSA:0010001	mother	BIGGS-SHEET	Read off the designation: T002C2 is named as a calf of T002C. The sheet states no parentage (ADR-0028).
 SSA:0010004	SSA:0010001	mother	BIGGS-SHEET	Read off the designation: T002C3 is named as a calf of T002C. The sheet states no parentage (ADR-0028).
