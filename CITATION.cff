@@ -24,6 +24,8 @@ keywords:
   - photo-identification
   - marine mammals
   - Darwin Core Organism
-# The Zenodo concept DOI goes here as `doi: 10.5281/zenodo.NNNNNNN`, added after the first
-# release archived on Zenodo. bin/build_pages.py reads this line for the pages.
+# The Zenodo concept DOI, which always resolves to the newest archived edition. Each
+# edition also has a DOI of its own, shown on its Zenodo record. bin/build_pages.py reads
+# this line for the pages.
+doi: 10.5281/zenodo.25101890
 # `version` and `date-released` are left out on purpose: Zenodo takes them from the tag.

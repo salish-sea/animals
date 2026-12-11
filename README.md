@@ -29,7 +29,7 @@ knowledge survives the trip.
 
 **New here, or short on time? [docs/start-here.md](docs/start-here.md).** It covers what
 is being proposed, how it departs from the original proposal in
-[orcasound/orcasite#1001](https://github.com/orcasound/orcasite/issues/1001), and the nine
+[orcasound/orcasite#1001](https://github.com/orcasound/orcasite/issues/1001), and the
 questions that need a domain expert — ordered by how much they block.
 
 Otherwise: two groups are reviewing this work and they need different things. Please read
@@ -215,7 +215,9 @@ watch instead is `data/deprecations.tsv` and the changelog.
 
 Git history is load-bearing: it is the record of *when we came to believe* each fact
 ([ADR-0006](decisions/0006-valid-time-in-data-assertion-time-in-git.md)). `main` must
-never be force-pushed or rebased.
+never be force-pushed or rebased, and since 2026-12-11 GitHub refuses both: `main` is a
+protected branch. Releases are immutable from the same date, so GitHub also refuses to
+change a published release's files or to move its tag.
 
 ## Licence
 
@@ -236,8 +238,10 @@ footing. `bin/validate.py` refuses a row that cites a source whose `license_stat
 Every identifier has a page at <https://salish-sea.github.io/animals/>, built from the
 newest release. Each release is also archived on [Zenodo](https://zenodo.org/), which gives
 that edition a DOI. [`CITATION.cff`](CITATION.cff) says how to cite the register, and GitHub
-shows it under "Cite this repository". The DOI will be added there after the first archived
-release.
+shows it under "Cite this repository". The DOI
+[10.5281/zenodo.25101890](https://doi.org/10.5281/zenodo.25101890) always resolves to the
+newest archived edition, and each edition's record there has a DOI of its own. Cite the
+edition's DOI when the exact rows matter.
 
 ## Origins
 

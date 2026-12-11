@@ -41,13 +41,12 @@ going to.
 ## The questions only a domain expert can answer
 
 Ordered by how much they block. The first few should be settled before anything is
-tagged, because tagging against them and then changing our minds means re-tagging. (Q1,
-which used to head this list, was answered on 2026-08-29 — see
+tagged, because tagging against them and then changing our minds means re-tagging. (Q1
+and Q2, which used to head this list, were answered on 2026-08-29 and 2026-12-11 — see
 [open-questions.md](open-questions.md#answered).)
 
 | | Question | Why it blocks |
 |---|---|---|
-| **[Q2](https://github.com/salish-sea/animals/issues/2)** | Are the Southern Residents one acoustic clan, or more? | Asserted with low confidence. If moderators would never tag at clan level, the rank should be dropped rather than maintained. |
 | **[Q3](https://github.com/salish-sea/animals/issues/3)** | Which source is authoritative for Bigg's — MERS, finwave, DFO? And what happens when two disagree? | Until the second half has an answer, the register cannot take in more than one Bigg's source. |
 | **[Q15](https://github.com/salish-sea/animals/issues/11)** | How does CWR's published census list L87 during the years he travelled with J pod? | The register defines membership as genealogical, so L87 is L pod permanently. If CWR prints him under J pod, curators need a stated rule for transcribing an associational roster — otherwise two curators will diverge silently. |
 | [Q4](https://github.com/salish-sea/animals/issues/4) | Populate Northern Residents and offshores now, or later? | Curation effort against moderator coverage. |
