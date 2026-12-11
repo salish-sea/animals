@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+type: dataset
+title: "Salish Sea animals: a register of individual marine mammals and the groups they belong to"
+message: "If you use this register, please cite it by its DOI and name the edition (the release tag) you used."
+abstract: >-
+  A register of individual marine mammals of the Salish Sea, mostly killer whales, and
+  the groups they belong to (matrilines, pods, clans, communities and ecotypes). Each
+  animal and group has a permanent identifier and names, and an animal has its mother and
+  life status where they are recorded. The
+  register is under design, and no row has been verified by a curator.
+authors:
+  - family-names: Abrahamsen
+    given-names: Peter
+    orcid: "https://orcid.org/0009-0004-7380-0786"
+repository-code: "https://github.com/salish-sea/animals"
+url: "https://salish-sea.github.io/animals/"
+license: CC-BY-4.0
+keywords:
+  - killer whale
+  - Orcinus orca
+  - Southern Resident killer whale
+  - Bigg's killer whale
+  - Salish Sea
+  - photo-identification
+  - marine mammals
+  - Darwin Core Organism
+# The Zenodo concept DOI goes here as `doi: 10.5281/zenodo.NNNNNNN`, added after the first
+# release archived on Zenodo. bin/build_pages.py reads this line for the pages.
+# `version` and `date-released` are left out on purpose: Zenodo takes them from the tag.

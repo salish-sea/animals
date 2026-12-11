@@ -164,6 +164,35 @@ def build(db: sqlite3.Connection) -> None:
             if row.get("source_id") == "SEED":
                 warn(f"{stem}.tsv:{line}: unverified SEED row")
     db.commit()
+    licence_checks(db)
+
+
+def licence_checks(db: sqlite3.Connection) -> None:
+    """No row may cite a source whose data we are not cleared to redistribute (ADR-0029).
+
+    The data is published under CC BY 4.0, so a row taken from a source that has not
+    cleared redistribution would republish it. Every table with a `source_id` column is
+    checked, found from the schema so a new table is covered without editing this list.
+    The source table itself is exempt: it records the status, it does not rely on it.
+    """
+    for table, _, _ in TABLES:
+        if table == "source":
+            continue
+        cols = [r[1] for r in db.execute(f"PRAGMA table_info({table})")]
+        if "source_id" not in cols:
+            continue
+        key = cols[0]
+        for source, status, n, first in db.execute(
+            f"""SELECT s.source_id, s.license_status, count(*),
+                        group_concat({key}, ', ')
+                 FROM {table} t JOIN source s ON s.source_id = t.source_id
+                 WHERE s.license_status NOT IN ('cleared', 'n/a')
+                 GROUP BY s.source_id"""
+        ):
+            shown = ", ".join(first.split(", ")[:3]) + (", ..." if n > 3 else "")
+            err(f"{table}: {n} row(s) cite source {source}, whose license_status is "
+                f"'{status}'; only 'cleared' or 'n/a' may be published as CC BY "
+                f"(ADR-0029). First rows by {key}: {shown}")
 
 
 def _year(edtf: str | None) -> int | None:

@@ -8,6 +8,17 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 
 ## Unreleased
 
+The data is licensed CC BY 4.0, every identifier gets a public page, and each release is archived on Zenodo with a DOI. No identifier is added or retired.
+
+### Register
+- **The data is licensed CC BY 4.0** ([ADR-0029](decisions/0029-the-data-is-cc-by-and-the-register-is-published.md)). Until now `data/` was unlicensed, and LICENSE said not to redistribute it as a dataset. The licence covers the register's own identifiers, arrangement, derived groups and notes. It claims nothing over the facts and grants no rights in any source's catalogue. Please keep each fact's source with it when you show it.
+- **Q24 is answered: releasing the register does not republish the Bigg's sheet** ([#15](https://github.com/salish-sea/animals/issues/15)). The register takes the sheet's facts, arranges them itself and credits the sheet on every row.
+- **Bay Cetology's `license_status` is now `cleared`, for three designations only**: T419, T420 and T421. `bin/validate.py` now refuses any row that cites a source whose status is not `cleared` or `n/a`.
+
+### Design
+- **Every identifier has a public page** at <https://salish-sea.github.io/animals/>, deployed on each release. The index page describes the register as a schema.org `Dataset`, and the site has a sitemap, so search engines can find an animal by its designation. The w3id.org address of each identifier will redirect to its page once the pages are live.
+- **Each release is archived on Zenodo and gets a DOI.** [`.zenodo.json`](.zenodo.json) and [`CITATION.cff`](CITATION.cff) hold the citation. The DOI is added after the first archived release.
+
 ## 2026.11.2 — 2026-11-25
 
 The Bigg's get mothers, 375 of them, read off their designations. The definitions of community, pod, matriline, clan and ecotype cite their published sources, and Q27 is answered. No identifier is added or retired.

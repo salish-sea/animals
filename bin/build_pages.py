@@ -11,7 +11,14 @@ Sex, birth, life status and sources need the assertion and relationship tables o
 Darwin Core Data Package, which a single page has no form for, so only the HTML shows
 them.
 
-    python3 bin/build_pages.py --out build/pages
+    python3 bin/build_pages.py --out build/pages [--base-url https://example.org/animals/]
+
+Besides the pages it writes style.css, sitemap.xml, robots.txt and an empty .nojekyll
+file (so GitHub Pages serves the files as they are). Every page names its own address
+in a canonical link, built from --base-url. The index page also carries a schema.org
+Dataset description (ADR-0029) so that dataset search engines can find the register; it
+names the DOI when CITATION.cff has one, which it only does after the first release
+archived on Zenodo.
 
 The pages are generated, like dist/, and never hand-edited. Unlike dist/ they are not
 committed: a thousand HTML files would bury every data diff. They are built from one
@@ -37,6 +44,7 @@ Judgements this script makes, which are what a reviewer should check:
 import argparse
 import html
 import json
+import re
 import shutil
 import sqlite3
 import subprocess
@@ -49,6 +57,8 @@ import validate
 ROOT = Path(__file__).resolve().parent.parent
 GLOBAL = "https://w3id.org/salish-sea/animals/"
 REPO = "https://github.com/salish-sea/animals"
+BASE_URL = "https://salish-sea.github.io/animals/"
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 NCBI = "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id="
 
 # Where a compact identifier from a crosswalk can be looked up. A prefix not listed here
@@ -77,6 +87,21 @@ def edition() -> tuple[str, str]:
         return subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
                               text=True).stdout.strip()
     return git("describe", "--tags", "--always", "--dirty"), git("rev-parse", "HEAD")
+
+
+def doi() -> str | None:
+    """The register's DOI, from the top-level `doi:` line of CITATION.cff, if there is one.
+
+    The line is added by hand after the first release archived on Zenodo, so before that
+    there is none. A regular expression is enough for one line, and keeps the script free
+    of a YAML library.
+    """
+    try:
+        text = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return None
+    m = re.search(r"^doi:\s*[\"']?(10\.\S+?)[\"']?\s*(#.*)?$", text, re.MULTILINE)
+    return m.group(1) if m else None
 
 
 def load() -> sqlite3.Connection:
@@ -227,8 +252,10 @@ footer { margin-top: 3rem; font-size: .8125rem; color: var(--muted); }
 """
 
 
-def page(title: str, body: str, depth: int, jsonld: dict | None, stamp: str) -> str:
+def page(title: str, body: str, depth: int, jsonld: dict | None, stamp: str,
+         canonical: str, description: str | None = None) -> str:
     up = "../" * depth
+    meta = (f'<meta name="description" content="{e(description)}">\n' if description else "")
     script = ""
     if jsonld:
         script = ('<script type="application/ld+json">\n'
@@ -240,6 +267,7 @@ def page(title: str, body: str, depth: int, jsonld: dict | None, stamp: str) -> 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
+{meta}<link rel="canonical" href="{e(canonical)}">
 <link rel="stylesheet" href="{up}style.css">
 {script}</head>
 <body><main>
@@ -281,7 +309,7 @@ def kind_line(reg: Register, ent: dict, sha: str) -> str:
     return "A taxon entity: the register's stand-in for an animal of this taxon, not resolved further"
 
 
-def entity_page(reg: Register, entity_id: str, sha: str, stamp: str) -> str:
+def entity_page(reg: Register, entity_id: str, sha: str, stamp: str, base_url: str) -> str:
     ent = reg.entities[entity_id]
     out = [f'<h1>{e(ent["label"])}</h1>',
            f'<p class="kind">{kind_line(reg, ent, sha)}</p>']
@@ -370,10 +398,57 @@ def entity_page(reg: Register, entity_id: str, sha: str, stamp: str) -> str:
                'birth, status and sources are not included: Darwin Core records them as '
                'separate assertions.</p><details><summary>Show</summary><pre>'
                + e(json.dumps(jsonld, indent=2, ensure_ascii=False)) + '</pre></details>')
-    return page(f'{ent["label"]} ({entity_id})', "\n".join(out), 1, jsonld, stamp)
+    return page(f'{ent["label"]} ({entity_id})', "\n".join(out), 1, jsonld, stamp,
+                f"{base_url}{digits(entity_id)}/")
 
 
-def index_page(reg: Register, stamp: str) -> str:
+DESCRIPTION = (
+    "A register of individual marine mammals of the Salish Sea, mostly killer whales, and "
+    "the groups they belong to: matrilines, pods, clans, communities and ecotypes. Each "
+    "animal and group has a permanent identifier and its names, and an animal has its "
+    "mother and life status where they are recorded. The register is under design, and no row has been verified by a curator.")
+
+
+def dataset_jsonld(base_url: str, tag: str, doi_: str | None) -> dict:
+    """The register as a schema.org Dataset, for dataset search engines (ADR-0029)."""
+    # A page built from a release tag offers that edition's files, so the files match the
+    # version the page states even after a newer release. A build from any other commit
+    # has no release of its own, so it offers the newest one.
+    released = re.fullmatch(r"\d{4}\.\d{2}\.\d+", tag)
+    downloads = f"{REPO}/releases/" + (f"download/{tag}/" if released else "latest/download/")
+
+    def download(name: str, media_type: str) -> dict:
+        return {"@type": "DataDownload", "contentUrl": downloads + name,
+                "encodingFormat": media_type}
+    doc = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Salish Sea animals",
+        "description": DESCRIPTION,
+        "url": base_url,
+        "license": CC_BY,
+        "isAccessibleForFree": True,
+        "keywords": ["killer whale", "Orcinus orca", "Southern Resident killer whale",
+                     "Bigg's killer whale", "Salish Sea", "photo-identification",
+                     "marine mammals", "Darwin Core Organism"],
+        "creator": {"@type": "Person", "name": "Peter Abrahamsen",
+                    "@id": "https://orcid.org/0009-0004-7380-0786"},
+        "version": tag,
+        "spatialCoverage": {"@type": "Place", "name": "Salish Sea"},
+        "distribution": [
+            download("register.db", "application/vnd.sqlite3"),
+            download("register-tsv.tar.gz", "application/gzip"),
+            download("schema.sql", "application/sql"),
+        ],
+    }
+    if doi_:
+        doc["identifier"] = f"https://doi.org/{doi_}"
+        doc["sameAs"] = f"https://doi.org/{doi_}"
+    return doc
+
+
+def index_page(reg: Register, stamp: str, base_url: str, tag: str,
+               doi_: str | None) -> str:
     rows = []
     for entity_id in sorted(reg.entities, key=reg.sort_key):
         ent = reg.entities[entity_id]
@@ -382,10 +457,18 @@ def index_page(reg: Register, stamp: str) -> str:
             what += ", retired"
         rows.append(f'<tr><td><a href="{digits(entity_id)}/">{e(ent["label"])}</a></td>'
                     f'<td class="id">{e(entity_id)}</td><td>{e(what)}</td></tr>')
+    if doi_:
+        cite = (f'To cite the register, use its DOI, <a href="https://doi.org/{e(doi_)}">'
+                f'{e(doi_)}</a>, and name the edition ({e(tag)}).')
+    else:
+        cite = (f'To cite the register, name the <a href="{REPO}">repository</a> and the '
+                f'edition ({e(tag)}). It has no DOI yet.')
+    cite += f' The data is licensed <a href="{CC_BY}">CC BY 4.0</a>.'
     body = f"""<h1>Salish Sea animals</h1>
 <p>Every identifier in the register, with a page for each. An identifier's global form is
 <code>{GLOBAL}</code> followed by its seven digits. See the
 <a href="{REPO}">repository</a> for what the register is and how it is curated.</p>
+<p class="note">{cite}</p>
 <input type="search" id="filter" placeholder="Filter by name or identifier" aria-label="Filter">
 <table><thead><tr><th>Name</th><th>Identifier</th><th>Kind</th></tr></thead>
 <tbody id="rows">
@@ -398,20 +481,27 @@ f.addEventListener('input', () => {{
   for (const r of rows) r.hidden = q && !r.textContent.toLowerCase().includes(q);
 }});
 </script>"""
-    return page("Salish Sea animals", body, 0, None, stamp)
+    return page("Salish Sea animals", body, 0, dataset_jsonld(base_url, tag, doi_), stamp,
+                base_url, DESCRIPTION)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=Path, default=ROOT / "build" / "pages",
                         help="directory to write the site into (default: build/pages)")
+    parser.add_argument("--base-url", default=BASE_URL,
+                        help=f"where the site is served, for canonical links and the "
+                             f"sitemap (default: {BASE_URL})")
     args = parser.parse_args()
+    base_url = args.base_url if args.base_url.endswith("/") else args.base_url + "/"
 
     reg = Register(load())
     tag, sha = edition()
     stamp = (f'Built from edition <a href="{REPO}/tree/{e(sha)}"><code>{e(tag)}</code></a>. '
              'Generated by <code>bin/build_pages.py</code>; never edited by hand. '
-             'The register’s data is not yet licensed for redistribution.')
+             f'The data is licensed <a href="{CC_BY}">CC BY 4.0</a>. Each claim’s source is '
+             'shown beside it and should be kept with it. The register is under design, and '
+             'no row has been verified by a curator.')
 
     args.out.mkdir(parents=True, exist_ok=True)
     # A directory left from a build of another edition would serve an entity this edition
@@ -421,11 +511,22 @@ def main() -> int:
         if d.is_dir() and len(d.name) == 7 and d.name.isdigit() and d.name not in current:
             shutil.rmtree(d)
     (args.out / "style.css").write_text(STYLE, encoding="utf-8")
-    (args.out / "index.html").write_text(index_page(reg, stamp), encoding="utf-8")
+    (args.out / "index.html").write_text(index_page(reg, stamp, base_url, tag, doi()),
+                                                encoding="utf-8")
     for entity_id in reg.entities:
         d = args.out / digits(entity_id)
         d.mkdir(exist_ok=True)
-        (d / "index.html").write_text(entity_page(reg, entity_id, sha, stamp), encoding="utf-8")
+        (d / "index.html").write_text(entity_page(reg, entity_id, sha, stamp, base_url),
+                                encoding="utf-8")
+    urls = [base_url] + [f"{base_url}{digits(i)}/" for i in reg.entities]
+    (args.out / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{e(u)}</loc></url>\n" for u in urls)
+        + "</urlset>\n", encoding="utf-8")
+    (args.out / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {base_url}sitemap.xml\n", encoding="utf-8")
+    (args.out / ".nojekyll").write_text("", encoding="utf-8")
     print(f"wrote {len(reg.entities)} pages to {args.out}", file=sys.stderr)
     return 0
 

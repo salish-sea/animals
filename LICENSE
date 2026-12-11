@@ -1,4 +1,4 @@
-Two licences apply, and the data is deliberately covered by neither yet.
+Two licences apply. The data and the documentation are CC BY 4.0, and the code is MIT.
 
 DOCUMENTATION AND SCHEMA (docs/, decisions/, definitions/, README, and the column
 definitions themselves) — Creative Commons Attribution 4.0 International (CC BY 4.0).
@@ -25,17 +25,23 @@ CODE (bin/, .github/) — MIT.
   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE
   OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-DATA (data/) — NOT YET LICENSED.
+DATA (data/, dist/, and the release artefacts built from them) — Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
 
-Rows in data/ are derived from external catalogues maintained by other organisations.
-Redistribution permission has not been requested from any of the catalogues we mirror
-rows from; data/sources.tsv records license_status = not-yet-requested for each of them.
-(NCBI and WoRMS are marked cleared, but we reference their identifiers rather than
-redistributing their content.)
+What is licensed is what the contributors to this repository made: the identifiers, the
+selection and arrangement of the rows, the groups derived from them, the notes, and the
+generated tables. See decisions/0029-the-data-is-cc-by-and-the-register-is-published.md.
 
-Facts are not copyrightable in the United States, but the selection and arrangement of
-a catalogue can be, database rights differ in other jurisdictions, and some individual
-animal names carry obligations that have nothing to do with copyright.
+The licence claims nothing over the facts themselves. Facts are not copyrightable in the
+United States, and database rights differ in other jurisdictions. It grants no rights in
+any source's own catalogue, photographs or prose. Every row names its source in a
+source_id column, and data/sources.tsv says what was taken from each source and on what
+footing.
 
-Until each source in data/sources.tsv has a resolved license_status, treat data/ as
-unlicensed and do not redistribute it as a dataset.
+To attribute the register, cite it by its DOI and edition (see CITATION.cff). When you show
+a fact from it, please keep the fact's source with it. For nicknames from the Bigg's sheet
+(source BIGGS-SHEET) this is an obligation that comes from the sheet, not from us: its
+maintainer is to be credited wherever the nicknames appear.
+
+Some individual animal names carry obligations that have nothing to do with copyright.

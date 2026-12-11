@@ -76,6 +76,7 @@ scientific reviewers says in its Status line that none has reviewed it.
 | [0026](0026-identifiers-resolve-through-w3id.md) | An identifier's global form is a w3id.org address, and the Bioregistry request is withdrawn | Informatics reviewers |
 | [0027](0027-darwin-core-organisms-not-a-checklist.md) | In Darwin Core, the register's animals and groups are Organisms, not a checklist, and each identifier resolves to a page about its entity (answers 0008's open question) | Scientific + informatics |
 | [0028](0028-biggs-mothers-are-read-off-designations.md) | Bigg's mothers are read off their designations until a source states them (amends 0016) | Scientific + informatics |
+| [0029](0029-the-data-is-cc-by-and-the-register-is-published.md) | The data is licensed CC BY 4.0, and the register is published as pages and as a citable record on Zenodo (answers Q24, amends 0027 and 0015) | Scientific + informatics |
 
 ## Template
 

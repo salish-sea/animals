@@ -6,6 +6,11 @@
 - **Answers:** the open question in [ADR-0008](0008-species-identity-is-delegated.md), "how is an ecotype expressed in Darwin Core?"
 - **Makes:** the later choice [ADR-0026](0026-identifiers-resolve-through-w3id.md) left open, of sending each identifier's address to a page about its entity.
 
+*Amended 2026-12-11 by [ADR-0029](0029-the-data-is-cc-by-and-the-register-is-published.md):*
+
+- **Q24 is answered, and a workflow deploys the pages on each release.** The sections below that hold the pages back until Q24 is answered, and that list the deploy workflow as not done, describe the state before ADR-0029. The change to the w3id.org redirect is still to come, once the pages are live.
+- **The data is licensed CC BY 4.0**, so the licence no longer stands between the register and a Darwin Core Data Package. That export still waits for GBIF to accept such packages.
+
 ## Context
 
 The question was whether the register could be published through Darwin Core as a checklist. On GBIF, a checklist is a dataset of names. Each row is a scientific name, which GBIF matches to its backbone taxonomy and indexes for name lookup. The register holds 1,078 entities, and 56 of them are taxa. The rest are 740 individual animals and 282 groups: 274 matrilines, 3 pods, a clan, a community and 3 ecotypes. As rows in a checklist, `J35` and `J17s` would be claimed as names for kinds of organism. GBIF would flag them as names it cannot parse, and they could reach the name-matching services other people depend on.

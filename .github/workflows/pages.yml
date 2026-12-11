@@ -1,0 +1,53 @@
+# Builds the register's web pages and deploys them to GitHub Pages when a CalVer tag is
+# pushed, so the pages always describe the latest edition. Triggered by the tag, not by
+# the release: a release made with GITHUB_TOKEN does not start other workflows. See
+# decisions/0029-the-data-is-cc-by-and-the-register-is-published.md and
+# decisions/0027-darwin-core-organisms-not-a-checklist.md.
+name: pages
+
+on:
+  push:
+    tags: ['[0-9][0-9][0-9][0-9].[0-9][0-9].*']
+  # A manual run redeploys a released edition. It takes a tag, so that it can never
+  # publish unreleased rows from main (ADR-0027: the pages are built from a release tag).
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release tag to build the pages from, such as 2026.12.1
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let a deployment in progress finish, and keep only the newest one waiting.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
+          # The pages name the edition, which they read from `git describe --tags`.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Build the pages
+        run: python3 bin/build_pages.py --out build/pages
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: build/pages
+
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
