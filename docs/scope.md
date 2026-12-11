@@ -85,7 +85,16 @@ soniferous birds are in scope at taxon level. In practice, initially:
 - *Orcinus orca* — Southern Residents and Bigg's, resolved to ecotype, pod, matriline
   and individual. Northern Residents and offshores are in scope but unpopulated.
 - *Megaptera novaeangliae* (humpback) — individuals where a catalogue exists.
-- Pinnipeds and other in-scope species as `kind = taxon` entities — taggable stand-ins
+- Individuals of any other in-scope species, wherever a source identifies them: a seal
+  known by its flipper tag, a sea lion by its brand, a gray whale by its catalogue
+  number. None is entered yet. That only killer whales are individuals today reflects
+  which sources have been imported, not a limit on what the register takes.
+- Named groups of those species are not ruled out either. Gray whales have the Pacific
+  Coast Feeding Group, for example, a named part of the eastern North Pacific
+  population. None is modelled yet, and the group ranks defined so far (ecotype, pod,
+  clan, matriline) were written for killer whales. Whether the register needs a rank
+  for a population is the part of Q27 that was left undecided.
+- Pinnipeds and other in-scope species also as `kind = taxon` entities — taggable stand-ins
   for "an animal of this species, not resolved further", including an orca heard too
   faintly to place in an ecotype. See
   [ADR-0008](../decisions/0008-species-identity-is-delegated.md).
