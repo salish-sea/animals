@@ -8,7 +8,7 @@
 
 *Amended 2026-12-11 by [ADR-0029](0029-the-data-is-cc-by-and-the-register-is-published.md):*
 
-- **Q24 is answered, and the pages are deployed.** The sections below that hold the pages back until Q24 is answered, and that list the deploy workflow and the w3id.org redirect as not done, describe the state before ADR-0029.
+- **Q24 is answered, and a workflow deploys the pages on each release.** The sections below that hold the pages back until Q24 is answered, and that list the deploy workflow as not done, describe the state before ADR-0029. The change to the w3id.org redirect is still to come, once the pages are live.
 - **The data is licensed CC BY 4.0**, so the licence no longer stands between the register and a Darwin Core Data Package. That export still waits for GBIF to accept such packages.
 
 ## Context
