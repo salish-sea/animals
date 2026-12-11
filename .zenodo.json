@@ -18,8 +18,7 @@
   "related_identifiers": [
     {
       "identifier": "https://salish-sea.github.io/animals/",
-      "relation": "isDocumentedBy",
-      "scheme": "url"
+      "relation": "isDocumentedBy"
     }
   ]
 }
