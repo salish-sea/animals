@@ -236,8 +236,10 @@ footing. `bin/validate.py` refuses a row that cites a source whose `license_stat
 Every identifier has a page at <https://salish-sea.github.io/animals/>, built from the
 newest release. Each release is also archived on [Zenodo](https://zenodo.org/), which gives
 that edition a DOI. [`CITATION.cff`](CITATION.cff) says how to cite the register, and GitHub
-shows it under "Cite this repository". The DOI will be added there after the first archived
-release.
+shows it under "Cite this repository". The DOI
+[10.5281/zenodo.25101890](https://doi.org/10.5281/zenodo.25101890) always resolves to the
+newest archived edition, and each edition's record there has a DOI of its own. Cite the
+edition's DOI when the exact rows matter.
 
 ## Origins
 
