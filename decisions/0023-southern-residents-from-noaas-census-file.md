@@ -5,6 +5,13 @@
 - **Audience:** Scientific reviewers — this chooses the source for every Southern Resident animal and their mothers, and it states how its disagreements with other accounts are handled. Informatics reviewers — it adds a source, an import script and a refresh.
 - **Amends:** [ADR-0016](0016-parentage.md), for Southern Residents only. It takes up that record's own reconsideration clause: matrilines are derived from parentage where parentage is dense.
 
+*Amended 2026-12-11 ([#60](https://github.com/salish-sea/animals/issues/60)):*
+
+- **The disagreement over K47's mother is settled: she is K43, not K36.** Judgement 6 below kept NOAA's K36 and noted the other claim. The Center for Whale Research (CWR), whose census NOAA's file reproduces, first thought K36 and revised to K43 in its 2026 census. NOAA's row dates from January 2026, before that. The mother row is now a curator's, citing CWR, and its note keeps NOAA's value.
+- **K47's founding lineage is corrected with her mother.** NOAA files K47 under K36's lineage, which follows from the mother it names. So K47 is placed in a new line, `K43s` (`SSA:0003067`), inside `K12s`, by curated rows that the import leaves alone. The lineage check in judgement 2 is unchanged and still runs for every other whale.
+- **`K36s` (`SSA:0003032`) is retired as erroneous.** K36 has no recorded calf, so she heads no line and is a member of her mother's, `K14s`. The import no longer names a matriarch for a retired matriline.
+- **CWR is a cleared source for individual facts from its public census releases.** The Context below says the `CWR` row reads `not-yet-requested`. The maintainer cleared it on 2026-12-11 on the footing used for Orca Network and the Orca Behavior Institute. CWR's ID guide, photographs and roster as a whole are still not taken.
+
 ## Context
 
 The register's Southern Residents are illustrative. There are five individuals (J17, J35, J50, J57, L87), two matrilines (J17s, L32s) and the three pods, all `SEED`, and `sources.tsv` says every `SEED` row "must be replaced or confirmed by a curator before first release". Some of them are already wrong: J17 is recorded as alive.

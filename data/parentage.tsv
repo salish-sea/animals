@@ -90,7 +90,7 @@ SSA:0020101	SSA:0020070	mother	NOAA-NWFSC
 SSA:0020102	SSA:0020085	mother	NOAA-NWFSC	
 SSA:0020103	SSA:0020078	mother	NOAA-NWFSC	
 SSA:0020104	SSA:0020076	mother	NOAA-NWFSC	
-SSA:0020105	SSA:0020094	mother	NOAA-NWFSC	The Puget Sound Institute (C. Dunagan, 27 July 2026, "Annual census could show an increase of two killer whales among southern residents") names K43 Saturna as the likely mother, unconfirmed; the calf has been seen travelling with both K36 and K43.
+SSA:0020105	SSA:0020101	mother	CWR	The Center for Whale Research (CWR) first thought K47's mother was K36 and revised it to K43. Its 2026 census press release says "Calves K47 (female, mother K43)" (https://sanjuanjournal.com/2026/10/20/center-for-whale-research-reports-2026-census-of-southern-resident-killer-whales/), and its 2026 narrative report says "While initially observed associating with K36, subsequent observations have indicated that this calf's mother is K43." (https://pugetsoundinstitute.org/wp-content/uploads/2026/10/2026-Orca-Survey-Narrative-Report67.pdf). NOAA's census file, last changed in January 2026, still names K36. Orca Network names K43. The attribution rests on association, and no genetic result or nursing observation is reported. NOAA's value was K36.
 SSA:0020115	SSA:0020117	mother	NOAA-NWFSC	
 SSA:0020119	SSA:0020125	mother	NOAA-NWFSC	
 SSA:0020122	SSA:0020120	mother	NOAA-NWFSC	

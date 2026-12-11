@@ -855,6 +855,7 @@ SSA:0003063	group	matriline	L91s	NCBITaxon:9733			NOAA-NWFSC	L91 and her descend
 SSA:0003064	group	matriline	L94s	NCBITaxon:9733			NOAA-NWFSC	L94 and her descendants, derived from NOAA's maternity records (ADR-0023). Anchoring every mother's line as a matriline is unconfirmed; if these prove too fine, this merges into L11s.
 SSA:0003065	group	matriline	L103s	NCBITaxon:9733			NOAA-NWFSC	L103 and her descendants, derived from NOAA's maternity records (ADR-0023). Anchoring every mother's line as a matriline is unconfirmed; if these prove too fine, this merges into L55s.
 SSA:0003066	group	matriline	L119s	NCBITaxon:9733			NOAA-NWFSC	L119 and her descendants, derived from NOAA's maternity records (ADR-0023). Anchoring every mother's line as a matriline is unconfirmed; if these prove too fine, this merges into L77s.
+SSA:0003067	group	matriline	K43s	NCBITaxon:9733			CWR	K43 and her descendants. Unlike the other derived Southern Resident lines, this one rests on the Center for Whale Research's attribution of K47 to K43, which corrects NOAA's census file (it names K36), not on NOAA's maternity records (ADR-0023). Anchoring every mother's line as a matriline is unconfirmed; if these prove too fine, this merges into K12s.
 SSA:0020000	individual		J1	NCBITaxon:9733	1951	M	NOAA-NWFSC	
 SSA:0020001	individual		J2	NCBITaxon:9733	1911	F	NOAA-NWFSC	
 SSA:0020002	individual		J3	NCBITaxon:9733	1953	M	NOAA-NWFSC	
@@ -949,7 +950,7 @@ SSA:0020090	individual		K32	NCBITaxon:9733	2000		NOAA-NWFSC
 SSA:0020091	individual		K33	NCBITaxon:9733	2001	M	NOAA-NWFSC	
 SSA:0020092	individual		K34	NCBITaxon:9733	2001	M	NOAA-NWFSC	
 SSA:0020093	individual		K35	NCBITaxon:9733	2002	M	NOAA-NWFSC	
-SSA:0020094	individual		K36	NCBITaxon:9733	2003	F	ORCANETWORK	Sex from Orca Network (female), which names K43, not K36, as K47's mother. NOAA codes K36 male and names K36 as K47's mother; the parentage row still carries NOAA's claim. Asked of NOAA: https://github.com/noaa-nwfsc/srkw-status/issues/1
+SSA:0020094	individual		K36	NCBITaxon:9733	2003	F	ORCANETWORK	Sex from Orca Network (female). NOAA's census file codes K36 male and also names K36 as K47's mother, which cannot both hold; the Center for Whale Research's census names K43 as K47's mother, so K36 now has no recorded calf. Asked of NOAA: https://github.com/noaa-nwfsc/srkw-status/issues/1
 SSA:0020095	individual		K37	NCBITaxon:9733	2004	M	ORCANETWORK	Birth year from Orca Network (January 2004), which the register follows where it and NOAA disagree. NOAA's census file gives 2003.
 SSA:0020096	individual		K38	NCBITaxon:9733	2004	M	NOAA-NWFSC	
 SSA:0020097	individual		K39	NCBITaxon:9733	2006		NOAA-NWFSC	
@@ -960,7 +961,7 @@ SSA:0020101	individual		K43	NCBITaxon:9733	2010	F	NOAA-NWFSC
 SSA:0020102	individual		K44	NCBITaxon:9733	2011	M	NOAA-NWFSC	
 SSA:0020103	individual		K45	NCBITaxon:9733	2022	F	NOAA-NWFSC	
 SSA:0020104	individual		K46	NCBITaxon:9733	1974		NOAA-NWFSC	
-SSA:0020105	individual		K47	NCBITaxon:9733	2025	U	ORCANETWORK	Sex from Orca Network, which records it as unknown; the Orca Behavior Institute agrees. NOAA's census file codes it 0, which the import leaves blank.
+SSA:0020105	individual		K47	NCBITaxon:9733	2025	F	CWR	Sex from the Center for Whale Research's 2026 census ("Calves K47 (female, mother K43)", https://sanjuanjournal.com/2026/10/20/center-for-whale-research-reports-2026-census-of-southern-resident-killer-whales/), which the register follows. Orca Network and the Orca Behavior Institute recorded it as unknown, and NOAA's census file codes it 0, which the import leaves blank. The birth year is NOAA's.
 SSA:0020106	individual		L1	NCBITaxon:9733	1959	M	NOAA-NWFSC	
 SSA:0020107	individual		L2	NCBITaxon:9733	1960	F	NOAA-NWFSC	
 SSA:0020108	individual		L3	NCBITaxon:9733	1950	F	NOAA-NWFSC	

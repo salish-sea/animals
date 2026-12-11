@@ -1062,6 +1062,7 @@ SSA:0003063	SSA:0003051			NOAA-NWFSC	L91s are a line within the L47s.
 SSA:0003064	SSA:0003038			NOAA-NWFSC	L94s are a line within the L11s.
 SSA:0003065	SSA:0003054			NOAA-NWFSC	L103s are a line within the L55s.
 SSA:0003066	SSA:0003058			NOAA-NWFSC	L119s are a line within the L77s.
+SSA:0003067	SSA:0003023			EDITORS	K43s are a line within the K12s, as K43 is K12's daughter. The line is new: it exists because the Center for Whale Research names K43 as K47's mother.
 SSA:0020000	SSA:0000020			NOAA-NWFSC	No mother recorded, so no matriline is derived.
 SSA:0020001	SSA:0000020			NOAA-NWFSC	No mother recorded, so no matriline is derived.
 SSA:0020002	SSA:0000020			NOAA-NWFSC	No mother recorded, so no matriline is derived.
@@ -1160,18 +1161,18 @@ SSA:0020090	SSA:0003026			NOAA-NWFSC
 SSA:0020091	SSA:0003029			NOAA-NWFSC	
 SSA:0020092	SSA:0003024			NOAA-NWFSC	
 SSA:0020093	SSA:0003026			NOAA-NWFSC	
-SSA:0020094	SSA:0003032			NOAA-NWFSC	
+SSA:0020094	SSA:0003025			EDITORS	In her mother K14's line (K14s), by the register's rule for a female with no recorded calf. The import had placed her in the line named for her, K36s, because NOAA names her as K47's mother; the Center for Whale Research names K43 as K47's mother instead, so K36 has no recorded calf and K36s is retired.
 SSA:0020095	SSA:0003023			NOAA-NWFSC	
 SSA:0020096	SSA:0003028			NOAA-NWFSC	
 SSA:0020097	SSA:0000021			NOAA-NWFSC	Not placed in K28s: NOAA files K39 under the K3 founding lineage and its mother K28 under K4. A split, an adoption or an error in one of the two columns; a curator decides.
 SSA:0020098	SSA:0000021			NOAA-NWFSC	Not placed in K18s: NOAA files K40 under the K3 founding lineage and its mother K18 under K18. A split, an adoption or an error in one of the two columns; a curator decides.
 SSA:0020099	SSA:0000021			NOAA-NWFSC	Not placed in K22s: NOAA files K41 under the K3 founding lineage and its mother K22 under K4. A split, an adoption or an error in one of the two columns; a curator decides.
 SSA:0020100	SSA:0003025			NOAA-NWFSC	
-SSA:0020101	SSA:0003023			NOAA-NWFSC	
+SSA:0020101	SSA:0003067			EDITORS	In the line she heads, K43s, which is new: the Center for Whale Research names her as K47's mother. The import had placed her in K12s because NOAA records no calf for her.
 SSA:0020102	SSA:0003030			NOAA-NWFSC	
 SSA:0020103	SSA:0003028			NOAA-NWFSC	
 SSA:0020104	SSA:0003027			NOAA-NWFSC	
-SSA:0020105	SSA:0003032			NOAA-NWFSC	
+SSA:0020105	SSA:0003067			CWR	In her mother K43's line (K43s). The import had placed her in K36s because NOAA's census file names K36 as her mother; the Center for Whale Research revised that to K43.
 SSA:0020106	SSA:0000022			NOAA-NWFSC	No mother recorded, so no matriline is derived.
 SSA:0020107	SSA:0003033			NOAA-NWFSC	
 SSA:0020108	SSA:0003034			NOAA-NWFSC	
