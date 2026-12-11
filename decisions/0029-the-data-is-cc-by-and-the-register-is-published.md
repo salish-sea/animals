@@ -1,6 +1,6 @@
 # ADR-0029: The data is licensed CC BY 4.0, and the register is published as pages and as a citable record on Zenodo
 
-- **Status:** Proposed
+- **Status:** Accepted, 2026-12-11, by Peter Abrahamsen as maintainer. No scientific reviewer has reviewed it.
 - **Date:** 2026-12-11
 - **Audience:** Scientific reviewers — this says under what terms the register's data can be reused, how to cite it, and that every animal and group now has a public page. Informatics reviewers — it adds a workflow that deploys the pages, the metadata Zenodo reads, and a check on `license_status`.
 - **Answers:** [Q24](https://github.com/salish-sea/animals/issues/15), "does releasing the register republish the Bigg's sheet?"
