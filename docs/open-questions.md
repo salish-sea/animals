@@ -25,8 +25,6 @@ Filter: [`science-review`](https://github.com/salish-sea/animals/issues?q=is%3Ai
 | Q3 | Which source is authoritative for Bigg's? | S. Veirs | [#3](https://github.com/salish-sea/animals/issues/3) |
 | Q4 | Should Northern Residents and offshores be populated now or later? | S. Veirs | [#4](https://github.com/salish-sea/animals/issues/4) |
 | Q9 | Are there animals or names we should *not* publish? | S. Veirs | [#6](https://github.com/salish-sea/animals/issues/6) |
-| Q13 | Is the plural the canonical written form for a matriline? | S. Veirs, D. Bain | [#9](https://github.com/salish-sea/animals/issues/9) |
-| Q15 | What does a curator do when a published roster is associational? | S. Veirs, D. Bain | [#11](https://github.com/salish-sea/animals/issues/11) |
 | Q22 | Does a Bigg's lineage have one level of real groups, or two? (Both are in the register, pending the answer.) | S. Veirs, D. Bain | [#13](https://github.com/salish-sea/animals/issues/13) |
 | Q23 | What are the Alaska/California designations, and where do they belong? | S. Veirs | [#14](https://github.com/salish-sea/animals/issues/14) |
 | Q26 | Which genus does the Pacific white-sided dolphin get labelled with? | S. Veirs, D. Bain | [#17](https://github.com/salish-sea/animals/issues/17) |
@@ -214,6 +212,18 @@ work, both stated in scope.md.
 Closed by P. Abrahamsen alone though co-owned with S. Veirs, because nothing here is a
 domain judgement — the question filed work against the wrong repository.
 
+### Q13 — Is the plural the canonical written form for a matriline?
+**Resolved 2026-12-11. Yes** ([#9](https://github.com/salish-sea/animals/issues/9)). A
+matriline's preferred name is the plural, `J17s` or `T090s`, as the register already has
+it. The [Orca Behavior Institute's roster](https://www.orcabehaviorinstitute.org/meet-the-southern-resident-orcas)
+writes every matriline that way, in its table and in its prose. The bare designation and
+`T090 matriline` stay as hidden names, so both still match in search. No row changes.
+
+The maintainer closed the question on that one source, which is written for the public. No
+scientific reviewer has answered it. A label is a preferred name and nothing keys on it
+([ADR-0011](../decisions/0011-label-is-a-preferred-name.md)), so a different answer later
+costs one cell per matriline.
+
 ### Q14 — How are preferred names localised?
 **Resolved 2026-08-09, largely by rejecting the premise.** The question assumed `label`
 is implicitly English. It is not — it is *notation* for roughly 650 of 668 entities
@@ -235,6 +245,24 @@ the only urgency the question claimed. Worth noting: the Spanish pressure that p
 this attaches to humpback *signal* labels, which are the signals repository's; the
 likelier demand here is Coast Salish names (qwe'lhol'mechen), and those can be recorded
 today as `common` + language. Q14 only ever gated marking one *preferred*.
+
+### Q15 — What does a curator do when a published roster is associational?
+**Resolved 2026-12-11. Enter the placement by descent, and leave the association out**
+([#11](https://github.com/salish-sea/animals/issues/11)). When a roster groups a whale with
+those it travels with, the curator still places it in its mother's line
+([ADR-0005](../decisions/0005-membership-is-genealogical.md)). The register has no row for
+who travels with whom; that is occurrence data.
+
+The case the question feared did not turn up. The Center for Whale Research's census, as
+[Orca Network](https://orcanetwork.org/resources/srkw-births-and-deaths/) reproduces it,
+lists L87 under L pod, and so does the Orca Behavior Institute's roster. Nobody found a
+census from L87's years with J pod. The cases that did turn up were handled by this rule in
+edition 2026.11.1: OBI puts L22 and L25 in an "L12 sub-group" and L88 with the L54s, and
+the register kept all three where descent puts them.
+
+The maintainer closed the question on those sources. No scientific reviewer has answered
+it. A published roster that lists a whale by association against its descent would reopen
+it.
 
 ### Q16 — Should the register hold parentage?
 **Resolved 2026-07-28.** Yes, in `data/parentage.tsv`, as edges rather than as

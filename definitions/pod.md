@@ -45,9 +45,10 @@ about descent. See [membership.md](membership.md).
 
 - Bigg et al. define a pod by who travels together; this register places a whale by
   descent ([membership.md](membership.md)). The two agree while whales stay with their
-  families, and part where one doesn't, as L87 did for some 15 years. Is that a
-  difference a curator needs a rule for? This is Q15
-  ([#11](https://github.com/salish-sea/animals/issues/11)).
+  families, and part where one doesn't, as L87 did for some 15 years. Q15 asked
+  whether a curator needs a rule for that difference, and was answered on 2026-12-11:
+  enter the placement by descent and leave the association out
+  ([open-questions.md](../docs/open-questions.md#answered)).
 - Are L pod's subgroups stable enough to warrant register entities of their own?
 - What does a moderator mean by "J pod" on a bout — the whole pod, or any member of it?
   The `signals-srkw` vocabulary uses the second reading. This register needs an answer

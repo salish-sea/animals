@@ -102,7 +102,7 @@ must answer** before the migration can happen:
 - **`membership_basis = association`** exists because published catalogue rosters are
   associational. [ADR-0005](0005-membership-is-genealogical.md) declares membership
   genealogical without telling a curator what to do when the source roster disagrees.
-  Unresolved — see [Q15](../docs/open-questions.md).
+  *(Amended 2026-12-11: [Q15](../docs/open-questions.md#answered) is answered. The curator enters the placement by descent and leaves the association out.)*
 - **`mother_id`** exists because matrilines are *derived* from parentage rather than
   asserted by hand. This register used to claim parentage was "implied by matriline
   membership", which is false — a matriline spans generations, and membership implies
