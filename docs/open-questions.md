@@ -22,7 +22,6 @@ Filter: [`science-review`](https://github.com/salish-sea/animals/issues?q=is%3Ai
 
 | # | Question | Owner | Discussion |
 |---|----------|-------|------------|
-| Q2 | Are the Southern Residents one acoustic clan or more? | S. Veirs | [#2](https://github.com/salish-sea/animals/issues/2) |
 | Q3 | Which source is authoritative for Bigg's? | S. Veirs | [#3](https://github.com/salish-sea/animals/issues/3) |
 | Q4 | Should Northern Residents and offshores be populated now or later? | S. Veirs | [#4](https://github.com/salish-sea/animals/issues/4) |
 | Q9 | Are there animals or names we should *not* publish? | S. Veirs | [#6](https://github.com/salish-sea/animals/issues/6) |
@@ -88,6 +87,20 @@ dropping it, as it already does for a `hidden` name.
 Not decided here: which rank a moderator should land on when they mean "the Southern
 Residents" — see [community.md](../definitions/community.md). And Northern Residents were
 not added; whether to populate them is still Q4.
+
+### Q2 — Are the Southern Residents one acoustic clan or more?
+**Resolved 2026-12-11. One: J clan, containing J, K and L pods**
+([#2](https://github.com/salish-sea/animals/issues/2)). Ford (1991) found that the three
+pods share calls and so form a single clan, and that the Northern Residents form three, A,
+G and R. The register's rows already said this, so no row changes.
+[clan.md](../definitions/clan.md) quotes the paper.
+
+The question also asked whether the rank is worth keeping. It is kept: clans are how the
+acoustic literature groups pods, and a moderator who can tell that a call is a Southern
+Resident call, but not which pod made it, is recording at clan level.
+
+The maintainer closed the question on the literature. No scientific reviewer has answered
+it, and the definition of a clan stays `working` until one confirms it.
 
 ### Q5 — Do consumers store redundant ancestors, or derive them?
 **Resolved 2026-07-28, by declining it.** The question named its own owner and it was not

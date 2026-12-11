@@ -9,6 +9,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 ## Unreleased
 
 ### Design
+- **Q2 answered: the Southern Residents are one acoustic clan, J clan, and the clan rank is kept** ([#2](https://github.com/salish-sea/animals/issues/2)). Ford (1991) found that J, K and L pods share calls. The maintainer closed the question on the literature; no scientific reviewer has answered it, and the definition of a clan stays `working`. No row changes.
 - **`main` is a protected branch, and releases are immutable**, both since 2026-12-11. GitHub refuses to force-push or delete `main`, which [ADR-0006](decisions/0006-valid-time-in-data-assertion-time-in-git.md) has always forbidden, and refuses to change a published release's files or move its tag. A pull request must pass validation before it merges.
 - **The register's DOI is [10.5281/zenodo.25101890](https://doi.org/10.5281/zenodo.25101890).** It always resolves to the newest edition archived on Zenodo. Edition 2026.12.1 was the first, and its own DOI is 10.5281/zenodo.25101891. `CITATION.cff` and the README now give the DOI, and the pages will show it from the next release.
 

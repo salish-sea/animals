@@ -1,6 +1,6 @@
 # clan
 
-**Status:** working (usable and in force, but not yet confirmed by a domain expert) — may not be a useful rank, see Q2.
+**Status:** working (usable and in force, but not yet confirmed by a domain expert).
 
 ## Working definition
 
@@ -37,5 +37,7 @@ can actually hear.
 
 ## Open questions
 
-- Would a moderator ever tag a bout at clan level? If never, the rank is dead weight and
-  should be dropped — a rank nobody uses still has to be maintained. (Q2)
+- None. Q2 asked whether a moderator would ever tag a bout at clan level, and whether the
+  rank should be dropped if not. It was answered on 2026-12-11: the rank is kept, because a
+  moderator who can tell that a call is a Southern Resident call, but not which pod made
+  it, is recording at clan level. See [open-questions.md](../docs/open-questions.md#answered).

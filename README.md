@@ -29,7 +29,7 @@ knowledge survives the trip.
 
 **New here, or short on time? [docs/start-here.md](docs/start-here.md).** It covers what
 is being proposed, how it departs from the original proposal in
-[orcasound/orcasite#1001](https://github.com/orcasound/orcasite/issues/1001), and the nine
+[orcasound/orcasite#1001](https://github.com/orcasound/orcasite/issues/1001), and the
 questions that need a domain expert — ordered by how much they block.
 
 Otherwise: two groups are reviewing this work and they need different things. Please read
