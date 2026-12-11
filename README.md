@@ -215,7 +215,9 @@ watch instead is `data/deprecations.tsv` and the changelog.
 
 Git history is load-bearing: it is the record of *when we came to believe* each fact
 ([ADR-0006](decisions/0006-valid-time-in-data-assertion-time-in-git.md)). `main` must
-never be force-pushed or rebased.
+never be force-pushed or rebased, and since 2026-12-11 GitHub refuses both: `main` is a
+protected branch. Releases are immutable from the same date, so GitHub also refuses to
+change a published release's files or to move its tag.
 
 ## Licence
 
