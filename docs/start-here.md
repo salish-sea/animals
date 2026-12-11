@@ -41,18 +41,16 @@ going to.
 ## The questions only a domain expert can answer
 
 Ordered by how much they block. The first few should be settled before anything is
-tagged, because tagging against them and then changing our minds means re-tagging. (Q1
-and Q2, which used to head this list, were answered on 2026-08-29 and 2026-12-11 — see
+tagged, because tagging against them and then changing our minds means re-tagging. (Q1,
+Q2, Q13 and Q15, which used to be on this list, have been answered — see
 [open-questions.md](open-questions.md#answered).)
 
 | | Question | Why it blocks |
 |---|---|---|
 | **[Q3](https://github.com/salish-sea/animals/issues/3)** | Which source is authoritative for Bigg's — MERS, finwave, DFO? And what happens when two disagree? | Until the second half has an answer, the register cannot take in more than one Bigg's source. |
-| **[Q15](https://github.com/salish-sea/animals/issues/11)** | How does CWR's published census list L87 during the years he travelled with J pod? | The register defines membership as genealogical, so L87 is L pod permanently. If CWR prints him under J pod, curators need a stated rule for transcribing an associational roster — otherwise two curators will diverge silently. |
 | [Q4](https://github.com/salish-sea/animals/issues/4) | Populate Northern Residents and offshores now, or later? | Curation effort against moderator coverage. |
 | [Q9](https://github.com/salish-sea/animals/issues/6) | Is there anything in scope that should not be in a public repository? | Naming programmes, cultural significance, catalogues that withhold detail. |
 | **[Q22](https://github.com/salish-sea/animals/issues/13)** | Does a Bigg's lineage have one level of real groups, or two? The register now holds both — 132 top-level lineages and 73 sub-lineages nested inside them, all derived from designations. | If the sub-lineages are not real, 73 groups are merged away; nothing else changes. |
-| [Q13](https://github.com/salish-sea/animals/issues/9) | Is `J17s` the canonical written form for a matriline, or would a catalogue write `T090 matriline`? | Display is the consumer's business; this is asking what the community actually writes. |
 | [Q23](https://github.com/salish-sea/animals/issues/14) | What are the `AM3`-style Alaska/California designations, and what catalogue are they from? | They are searchable names now; they belong in `mappings.tsv` as a crosswalk. |
 
 ## What it looks like right now

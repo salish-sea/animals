@@ -82,7 +82,8 @@ so there is no migration to get ahead of — which was the only urgency Q14 clai
   inside it.
 - [Q13](https://github.com/salish-sea/animals/issues/9) — the canonical written form
   for matrilines — is untouched; it is about what the label says, not what language it
-  says it in.
+  says it in. *(Amended 2026-12-11: Q13 has since been answered. The plural is the
+  preferred name.)*
 
 ## Alternatives considered
 

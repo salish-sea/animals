@@ -37,7 +37,7 @@ supplies nor constrains that string.
 The register's claim is *"the canonical designation for this entity is `J17s`"*. It is
 not *"show `J17s`"*.
 
-That distinction is why [Q13](../docs/open-questions.md) — whether matrilines should be
+*(Amended 2026-12-11: Q13 was answered. The plural, `J17s`, is the preferred name.)* That distinction is why [Q13](../docs/open-questions.md#answered) — whether matrilines should be
 labelled `J17s` or `T090 matriline` — is a genuine editorial question for the scientific
 reviewers rather than a UI preference. You are being asked what the community's canonical
 written form is. What appears in a pick list is a separate question, and answering it is

@@ -79,6 +79,3 @@ time, but the register does not depend on it — see ADR-0003.
   become a new group? This determines whether fission is a temporal change or a
   deprecation. See [membership.md](membership.md).
 - How are Bigg's matrilines named when the matriarch is unidentified?
-- Is the plural the canonical written form, or does it read as informal where a
-  catalogue would write "T090 matriline"? A question about the community's usage, not
-  about UI — see [open-questions.md](../docs/open-questions.md) Q13.
