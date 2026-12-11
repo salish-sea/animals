@@ -11,7 +11,7 @@ abstract: >-
 authors:
   - family-names: Abrahamsen
     given-names: Peter
-    # An ORCID can be added here as `orcid: "https://orcid.org/0000-0000-0000-0000"`.
+    orcid: "https://orcid.org/0009-0004-7380-0786"
 repository-code: "https://github.com/salish-sea/animals"
 url: "https://salish-sea.github.io/animals/"
 license: CC-BY-4.0

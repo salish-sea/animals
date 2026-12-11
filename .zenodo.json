@@ -2,7 +2,7 @@
   "upload_type": "dataset",
   "title": "Salish Sea animals: a register of individual marine mammals and the groups they belong to",
   "description": "<p>A register of individual marine mammals of the Salish Sea, mostly killer whales, and the groups they belong to: matrilines, pods, clans, communities and ecotypes. Each animal and group has a permanent identifier and names, and an animal has its mother and life status where they are recorded.</p><p>The register is under design, and no row has been verified by a curator. The data is licensed CC BY 4.0 and the code in <code>bin/</code> is MIT. Each row names its source, and <code>data/sources.tsv</code> describes each source; keep the source with the claim when you reuse it.</p>",
-  "creators": [{"name": "Abrahamsen, Peter"}],
+  "creators": [{"name": "Abrahamsen, Peter", "orcid": "0009-0004-7380-0786"}],
   "license": "cc-by-4.0",
   "access_right": "open",
   "keywords": [

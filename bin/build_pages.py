@@ -431,7 +431,8 @@ def dataset_jsonld(base_url: str, tag: str, doi_: str | None) -> dict:
         "keywords": ["killer whale", "Orcinus orca", "Southern Resident killer whale",
                      "Bigg's killer whale", "Salish Sea", "photo-identification",
                      "marine mammals", "Darwin Core Organism"],
-        "creator": {"@type": "Person", "name": "Peter Abrahamsen"},
+        "creator": {"@type": "Person", "name": "Peter Abrahamsen",
+                    "@id": "https://orcid.org/0009-0004-7380-0786"},
         "version": tag,
         "spatialCoverage": {"@type": "Place", "name": "Salish Sea"},
         "distribution": [
