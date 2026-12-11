@@ -17,11 +17,11 @@ graph BT
   matriline["matriline<br/>274"]
   pod["pod<br/>3"]
   taxon["taxon<br/>56"]
-  individual -->|986| matriline
+  individual -->|987| matriline
   matriline -->|132| ecotype
   matriline -->|116| matriline
   matriline -->|26| pod
-  individual -->|24| pod
+  individual -->|23| pod
   individual -->|3| ecotype
   pod -->|3| clan
   ecotype -->|2| taxon
@@ -645,7 +645,7 @@ graph BT
   SSA_0020220 --> SSA_0003064
   SSA_0020221 --> SSA_0003062
   SSA_0020222 --> SSA_0003012
-  SSA_0020223 --> SSA_0000022
+  SSA_0020223 --> SSA_0003063
   SSA_0020224 --> SSA_0000020
   SSA_0020225 --> SSA_0000022
 ```

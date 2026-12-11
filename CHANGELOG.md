@@ -12,6 +12,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 - **K47's mother is K43, not K36, and K47 is female** ([#60](https://github.com/salish-sea/animals/issues/60)). The Center for Whale Research (CWR) first thought the mother was K36 and revised to K43 in its 2026 census, which also gives the calf's sex. NOAA's census file dates from before the revision. The row's note keeps NOAA's value and says that the attribution rests on which female the calf stays closest to.
 - **A new matriline, `K43s` (`SSA:0003067`), inside `K12s`**, holds K43 and K47.
 - **`K36s` (`SSA:0003032`) is retired as erroneous.** It existed only because NOAA named K36 as K47's mother. K36 is now a member of her mother's line, `K14s`, which the retirement tells a reader to consider. A consumer must not substitute it automatically.
+- **L130's mother is L91**, from the same census, which says the attribution relied on seeing the calf nurse. L130 had no recorded mother and sat directly in L pod; it is now in `L91s`. Orca Network still gives the mother as unknown.
 - **CWR is a new cleared source**, for individual facts from its public census releases only. Its ID guide, photographs and roster as a whole are not taken.
 
 ### Design

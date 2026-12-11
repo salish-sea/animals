@@ -1079,6 +1079,6 @@ SSA:0020219	individual		L126	NCBITaxon:9733	2023	M	NOAA-NWFSC
 SSA:0020220	individual		L127	NCBITaxon:9733	2023	F	NOAA-NWFSC	
 SSA:0020221	individual		L128	NCBITaxon:9733	2024		NOAA-NWFSC	
 SSA:0020222	individual		J65	NCBITaxon:9733	2026	M	ORCANETWORK	Born to J35, her third surviving calf; Orca Network marks the birth year as estimated. Not in NOAA's census file at the pinned commit.
-SSA:0020223	individual		L130	NCBITaxon:9733	2026	U	ORCANETWORK	Mother not known; first seen 14 June 2026. Not in NOAA's census file at the pinned commit.
+SSA:0020223	individual		L130	NCBITaxon:9733	2026	U	ORCANETWORK	Sex and first sighting (14 June 2026) from Orca Network. The calf's mother is L91, from the Center for Whale Research's 2026 census; see the parentage row. Not in NOAA's census file at the pinned commit.
 SSA:0020224	individual		J60	NCBITaxon:9733	2023-12	M	ORCANETWORK	Mother not known. Not in NOAA's census file at the pinned commit.
 SSA:0020225	individual		L129	NCBITaxon:9733	2026-02	U	ORCANETWORK	Mother not known. Not in NOAA's census file at the pinned commit.
