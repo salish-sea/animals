@@ -90,10 +90,16 @@ soniferous birds are in scope at taxon level. In practice, initially:
   number. None is entered yet. That only killer whales are individuals today reflects
   which sources have been imported, not a limit on what the register takes.
 - Named groups of those species are not ruled out either. Gray whales have the Pacific
-  Coast Feeding Group, for example, a named part of the eastern North Pacific
-  population. None is modelled yet, and the group ranks defined so far (ecotype, pod,
-  clan, matriline) were written for killer whales. Whether the register needs a rank
-  for a population is the part of Q27 that was left undecided.
+  Coast Feeding Group, for example: the whales that feed in summer and autumn along the
+  coast from California to southeast Alaska, named by the International Whaling
+  Commission in 2010. It sits inside the Eastern North Pacific stock and is not a stock
+  itself, because its whales breed with the rest of that stock
+  ([NOAA's 2020 stock assessment](https://www.fisheries.noaa.gov/s3/2021-08/2020-Pacific-SARS-Eastern-GrayWhale-dragged-.pdf)).
+  So it is a group defined by where a whale feeds, not by descent, and a whale belongs
+  to it and to a stock at once. None is modelled yet, and the group ranks defined so far
+  (ecotype, pod, clan, matriline) were written for killer whales. Whether the register
+  needs a rank for a population, which US law calls a stock, is the part of Q27 that
+  was left undecided.
 - Pinnipeds and other in-scope species also as `kind = taxon` entities — taggable stand-ins
   for "an animal of this species, not resolved further", including an orca heard too
   faintly to place in an ecotype. See
