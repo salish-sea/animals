@@ -16,6 +16,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 - **CWR is a new cleared source**, for individual facts from its public census releases only. Its ID guide, photographs and roster as a whole are not taken.
 
 ### Design
+- **The scope now says outright that individuals of any in-scope species belong**, wherever a source identifies them: a tagged seal, a branded sea lion, a catalogued gray whale. `docs/scope.md` had named only killer whale and humpback individuals and listed the other species as taxa, which read as a limit. Named groups of those species, such as the gray whales' Pacific Coast Feeding Group, are not ruled out either. None is entered yet; issues [#66](https://github.com/salish-sea/animals/issues/66) to [#71](https://github.com/salish-sea/animals/issues/71) describe the sources.
 - **Q13 answered: the plural is the canonical written form for a matriline** ([#9](https://github.com/salish-sea/animals/issues/9)). `J17s` and `T090s` stay the preferred names, as the Orca Behavior Institute writes them. No row changes.
 - **Q15 answered: when a roster groups a whale with those it travels with, the curator enters the placement by descent and leaves the association out** ([#11](https://github.com/salish-sea/animals/issues/11)). The Center for Whale Research's census lists L87 under L pod, so the conflict the question feared did not turn up. No row changes.
 - The maintainer closed both on public sources. No scientific reviewer has answered either.
