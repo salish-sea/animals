@@ -45,7 +45,7 @@ Meanwhile the register is hard to find and hard to cite. A search engine indexes
 - `bin/validate.py` checks `license_status` as described.
 - The repository was switched on in Zenodo's GitHub settings on 2026-12-11, under the maintainer's Zenodo account. The first release tagged after that creates the record. Its concept DOI then goes into `CITATION.cff` and the README.
 - The repository's GitHub Pages source was set to GitHub Actions on 2026-12-11, and its `github-pages` environment was allowed to deploy from release tags as well as from `main`.
-- **After the pages are live:** a pull request to [perma-id/w3id.org](https://github.com/perma-id/w3id.org) that changes the redirect from the README to `https://salish-sea.github.io/animals/<digits>/`.
+- **After the pages are live:** a pull request to [perma-id/w3id.org](https://github.com/perma-id/w3id.org) that changes the redirect from the README to `https://salish-sea.github.io/animals/<digits>/`. *Done: [perma-id/w3id.org#7509](https://github.com/perma-id/w3id.org/pull/7509) was merged on 2026-12-12, so `https://w3id.org/salish-sea/animals/0020105` now redirects to K47's page.*
 
 ## Consequences
 
