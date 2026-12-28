@@ -401,6 +401,25 @@ def graph_checks(db: sqlite3.Connection) -> None:
             err(f"parentage.tsv: {child} (born {born[child]}) cannot have {role} "
                 f"{parent} (born {born[parent]})")
 
+    # A whale is alive from the year it was born. The birth year is edited in place but
+    # status.tsv is append-only (ADR-0006), so correcting one leaves the other behind, as
+    # it did for seven Southern Residents (issue #75). One `alive` row starting in the
+    # birth year is enough: the superseded row stays in the file, and a whale resighted
+    # after being presumed dead has a later `alive` row as well. A whale with no `alive`
+    # row, or with one that has no plain year, gives nothing to compare.
+    alive: dict[str, list[str]] = {}
+    for eid, effective in db.execute(
+        "SELECT entity_id, effective FROM status WHERE status = 'alive' ORDER BY effective"
+    ):
+        alive.setdefault(eid, []).append(effective)
+    for eid, starts in alive.items():
+        by, years = _year(born.get(eid)), [_year(s) for s in starts]
+        if by and None not in years and by not in years:
+            err(f"status.tsv: {eid} is born {born[eid]} but alive from "
+                f"{', '.join(starts)}. Append an 'alive' row that starts in the birth "
+                "year, and if the animal has died, append its death again with the same "
+                "'recorded' date, or it will count as alive (ADR-0006)")
+
     for eid, name in db.execute(
         """SELECT n.entity_id, n.name FROM name n
            JOIN entity e ON e.entity_id = n.entity_id AND e.label = n.name"""
