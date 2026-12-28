@@ -818,3 +818,14 @@ SSA:0020224	alive	2023-12		2026-11-04	ORCANETWORK
 SSA:0020224	presumed_dead	2024-01		2026-11-04	ORCANETWORK	Last seen 7 January 2024, declared missing 27 January 2024.
 SSA:0020225	presumed_dead	2026		2026-11-04	ORCANETWORK	First seen 16 February 2026 and not in later sightings.
 SSA:0020179	presumed_dead	2023-11		2026-11-04	ORCANETWORK	Orca Network: last seen November 2023. NOAA's census file, which runs through 2025, records no death.
+SSA:0020064	alive	1954		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 1956. Orca Network gives 1954, an estimate.
+SSA:0020064	presumed_dead	1998		2026-12-27	ORCANETWORK	Orca Network: last seen 1998. NOAA gives the same year.
+SSA:0020070	alive	1972		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 1971. Orca Network gives 1972, an estimate.
+SSA:0020095	alive	2004-01		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 2003. Orca Network gives January 2004.
+SSA:0020110	alive	1964		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 1958. Orca Network gives 1964, an estimate.
+SSA:0020110	presumed_dead	2012		2026-12-27	ORCANETWORK	Orca Network: missing spring 2012. NOAA gives the same year.
+SSA:0020115	alive	1959		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 1954. Orca Network gives 1959, an estimate.
+SSA:0020115	presumed_dead	1997		2026-12-27	ORCANETWORK	Orca Network: last seen 1997. NOAA gives the same year.
+SSA:0020155	alive	1972		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 1971. Orca Network gives 1972.
+SSA:0020155	dead	2002-05		2026-12-27	ORCANETWORK	Orca Network: washed up on the outer Washington coast, May 2002. The month is when the body was found. NOAA gives a death year of 2002.
+SSA:0020198	alive	2004-10		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 2005. Orca Network gives October 2004.
