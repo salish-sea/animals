@@ -910,7 +910,7 @@ SSA:0020050	individual		J51	NCBITaxon:9733	2015	M	NOAA-NWFSC
 SSA:0020051	individual		J52	NCBITaxon:9733	2015	M	NOAA-NWFSC	
 SSA:0020052	individual		J53	NCBITaxon:9733	2015	F	NOAA-NWFSC	
 SSA:0020053	individual		J54	NCBITaxon:9733	2015	M	NOAA-NWFSC	
-SSA:0020054	individual		J55	NCBITaxon:9733	2015		NOAA-NWFSC	
+SSA:0020054	individual		J55	NCBITaxon:9733	2016-01		ORCANETWORK	Birth date from Orca Network (January 2016), which the register follows where it and NOAA disagree. NOAA's census file gives 2015. NOAA first documented the calf on 18 January 2016.
 SSA:0020055	individual		J56	NCBITaxon:9733	2019	F	NOAA-NWFSC	
 SSA:0020056	individual		J58	NCBITaxon:9733	2020	F	NOAA-NWFSC	
 SSA:0020057	individual		J59	NCBITaxon:9733	2022	F	NOAA-NWFSC	
