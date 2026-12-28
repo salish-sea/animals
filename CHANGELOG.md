@@ -10,8 +10,13 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 
 ### Register
 - **Seven Southern Residents are now alive from the birth year the register gives them** ([#75](https://github.com/salish-sea/animals/issues/75)). Since 2026.11.1 their birth years have come from Orca Network, but their `alive` rows still started in NOAA's year, so K37 was alive the year before he was born. K3, K12, K37, L5, L10, L60 and L105 each get a new `alive` row. K3, L5 and L10 also get their `presumed_dead` row again, with the same year as before, because the newest entry decides a whale's current status.
-- **L60 is `dead` from May 2002, not `presumed_dead` from 2002.** Orca Network says she washed up on the outer Washington coast that month. She is the first Southern Resident recorded as `dead`, the status the register keeps for a whale whose body was found.
+- **Eight Southern Residents are now `dead`, not `presumed_dead`.** For seven, Orca Network gives the date the body was found: L51 (September 1999), J18 (March 2000), L60 (May 2002), L112 (11 February 2012), J32 (4 December 2014), L95 (30 March 2016) and J34 (20 December 2016). The eighth is L98 (Luna), struck by a tug's propeller on 10 March 2006; officers recovered fragments of an orca. These are the first Southern Residents recorded as `dead`. The death years are unchanged.
 - **K37's and L105's births now give the month**, from Orca Network: January 2004 and October 2004.
+- **J55 was born in January 2016, not 2015, and two death years move**: L2's from 2013 to 2012 and L101's from 2007 to 2008. All three follow Orca Network, and the Center for Whale Research's own data, as tabulated in [Ogilvie (2019)](https://wild4whalesfoundation.org/wp-content/uploads/2022/02/Mika-Ogilvie-Thesis-2019.pdf), agree.
+- **Five death years stay as NOAA gives them, although Orca Network's page gives the next year**: K31 (2005), K32 (2000), L58 (2002), L99 (2000) and L104 (2006). The Center for Whale Research's data agree with NOAA on all five.
+
+### Design
+- **`bin/validate.py` now refuses an animal whose `alive` rows all start in a different year from its birth.** Correcting a birth year without adding an `alive` row is what caused [#75](https://github.com/salish-sea/animals/issues/75).
 
 ## 2026.12.2 — 2026-12-14
 
