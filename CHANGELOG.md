@@ -10,8 +10,11 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 
 ### Register
 - **Seven Southern Residents are now alive from the birth year the register gives them** ([#75](https://github.com/salish-sea/animals/issues/75)). Since 2026.11.1 their birth years have come from Orca Network, but their `alive` rows still started in NOAA's year, so K37 was alive the year before he was born. K3, K12, K37, L5, L10, L60 and L105 each get a new `alive` row. K3, L5 and L10 also get their `presumed_dead` row again, with the same year as before, because the newest entry decides a whale's current status.
-- **L60 is `dead` from May 2002, not `presumed_dead` from 2002.** Orca Network says she washed up on the outer Washington coast that month. She is the first Southern Resident recorded as `dead`, the status the register keeps for a whale whose body was found.
+- **Seven Southern Residents whose bodies were found are now `dead`, not `presumed_dead`**, with the date Orca Network gives for finding the body: L51 (September 1999), J18 (March 2000), L60 (May 2002), L112 (11 February 2012), J32 (4 December 2014), L95 (30 March 2016) and J34 (20 December 2016). They are the first Southern Residents recorded as `dead`. The death years are unchanged.
 - **K37's and L105's births now give the month**, from Orca Network: January 2004 and October 2004.
+
+### Design
+- **`bin/validate.py` now refuses an animal whose `alive` rows all start in a different year from its birth.** Correcting a birth year without adding an `alive` row is what caused [#75](https://github.com/salish-sea/animals/issues/75).
 
 ## 2026.12.2 — 2026-12-14
 

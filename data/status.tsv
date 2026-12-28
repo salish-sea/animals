@@ -829,3 +829,9 @@ SSA:0020115	presumed_dead	1997		2026-12-27	ORCANETWORK	Orca Network: last seen 1
 SSA:0020155	alive	1972		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 1971. Orca Network gives 1972.
 SSA:0020155	dead	2002-05		2026-12-27	ORCANETWORK	Orca Network: washed up on the outer Washington coast, May 2002. The month is when the body was found. NOAA gives a death year of 2002.
 SSA:0020198	alive	2004-10		2026-12-27	ORCANETWORK	Supersedes the row that starts in NOAA's birth year, 2005. Orca Network gives October 2004.
+SSA:0020016	dead	2000-03		2026-12-27	ORCANETWORK	Orca Network: found deceased at Tsawwassen, British Columbia, March 2000. The month is when the body was found. NOAA gives a death year of 2000.
+SSA:0020032	dead	2014-12-04		2026-12-27	ORCANETWORK	Orca Network: found deceased with a fetus, 4 December 2014. The date is when the body was found. NOAA gives a death year of 2014.
+SSA:0020034	dead	2016-12-20		2026-12-27	ORCANETWORK	Orca Network: found deceased 20 December 2016. The date is when the body was found. NOAA gives a death year of 2016.
+SSA:0020146	dead	1999-09		2026-12-27	ORCANETWORK	Orca Network: found deceased at Race Rocks, British Columbia, September 1999. The month is when the body was found. NOAA gives a death year of 1999.
+SSA:0020188	dead	2016-03-30		2026-12-27	ORCANETWORK	Orca Network: found deceased 30 March 2016. The date is when the body was found. NOAA gives a death year of 2016.
+SSA:0020205	dead	2012-02-11		2026-12-27	ORCANETWORK	Orca Network: found deceased at Long Beach, Washington, 11 February 2012. The date is when the body was found. NOAA gives a death year of 2012.
