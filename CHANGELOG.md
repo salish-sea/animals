@@ -8,6 +8,11 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 
 ## Unreleased
 
+### Register
+- **Seven Southern Residents are now alive from the birth year the register gives them** ([#75](https://github.com/salish-sea/animals/issues/75)). Since 2026.11.1 their birth years have come from Orca Network, but their `alive` rows still started in NOAA's year, so K37 was alive the year before he was born. K3, K12, K37, L5, L10, L60 and L105 each get a new `alive` row. K3, L5 and L10 also get their `presumed_dead` row again, with the same year as before, because the newest entry decides a whale's current status.
+- **L60 is `dead` from May 2002, not `presumed_dead` from 2002.** Orca Network says she washed up on the outer Washington coast that month. She is the first Southern Resident recorded as `dead`, the status the register keeps for a whale whose body was found.
+- **K37's and L105's births now give the month**, from Orca Network: January 2004 and October 2004.
+
 ## 2026.12.2 — 2026-12-14
 
 K47's and L130's mothers are corrected from the Center for Whale Research's 2026 census. One matriline is added (`K43s`, `SSA:0003067`) and one is retired (`K36s`, `SSA:0003032`).
