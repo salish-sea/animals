@@ -63,6 +63,13 @@ DISAGREEMENTS = {
 }
 
 
+# Calves whose mother the file names and the register leaves out, because other sources
+# say that she is one of several whales. The file's mother is not written for them.
+# parentage.tsv has no row that would show a curator removed one, so they are listed here.
+MOTHER_NOT_SETTLED = {
+    "J055": "Orca Network says J14, J37 or J40 (issue #78)",
+}
+
 # Contradictions within the file that have been reported to NOAA, by designation.
 UPSTREAM = {
     "K036": "https://github.com/noaa-nwfsc/srkw-status/issues/1",
@@ -366,9 +373,13 @@ def main():
     retired = {r["entity_id"] for r in read_tsv("deprecations")[1]}
     mat = [m for m in mat if m["matriline_id"] not in retired]
 
+    # Only what is added is filtered: the drift check below still compares with the file.
+    unsettled = {ind_id[a]: a for a in MOTHER_NOT_SETTLED}
+    par_added = [p for p in par if p["child_id"] not in unsettled]
+
     out = {
         "membership": merge("membership", mem, ("member_id", "group_id"), "member_id"),
-        "parentage": merge("parentage", par, ("child_id", "role"), "child_id"),
+        "parentage": merge("parentage", par_added, ("child_id", "role"), "child_id"),
         "matriarchs": merge("matriarchs", mat, ("matriline_id",), "matriline_id"),
         # status.tsv is append-only (ADR-0006): the seed's statuses stay, and NOAA's
         # supersede them on `recorded`, which is how a correction is made there.
@@ -421,6 +432,11 @@ def main():
     for m in mem_curated:
         print(f"deferring to the curated membership of {m['member_id']}; derived edge to "
               f"{m['group_id']} not added", file=sys.stderr)
+    for p in par:
+        if p["child_id"] in unsettled:
+            a = unsettled[p["child_id"]]
+            print(f"{label(a)}'s mother is not settled, so the file's {label(census[a]['mom'])} "
+                  f"is not added: {MOTHER_NOT_SETTLED[a]}", file=sys.stderr)
     drift = []
     for e in entities:
         if (e["source_id"] == SOURCE and e["entity_id"] in generated["entities"]
