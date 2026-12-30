@@ -9,6 +9,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 ## Unreleased
 
 ### Register
+- **J55's mother is no longer recorded as J37, and J55 moves from `J37s` up to `J14s`** ([#78](https://github.com/salish-sea/animals/issues/78)). J55 was first documented on 18 January 2016 and missing the next day. NOAA's census file names J37, but Orca Network says the calf was born "to either J14, J37 or J40", and [Ogilvie (2019)](https://wild4whalesfoundation.org/wp-content/uploads/2022/02/Mika-Ogilvie-Thesis-2019.pdf) says the mother "was not identified with certainty". J37 and J40 are J14's daughters, so `J14s` is right whichever of the three it was. The register has no way to record a mother who is one of several, so the three are named in the note on J55's membership row.
 - **Seven Southern Residents are now alive from the birth year the register gives them** ([#75](https://github.com/salish-sea/animals/issues/75)). Since 2026.11.1 their birth years have come from Orca Network, but their `alive` rows still started in NOAA's year, so K37 was alive the year before he was born. K3, K12, K37, L5, L10, L60 and L105 each get a new `alive` row. K3, L5 and L10 also get their `presumed_dead` row again, with the same year as before, because the newest entry decides a whale's current status.
 - **Eight Southern Residents are now `dead`, not `presumed_dead`.** For seven, Orca Network gives the date the body was found: L51 (September 1999), J18 (March 2000), L60 (May 2002), L112 (11 February 2012), J32 (4 December 2014), L95 (30 March 2016) and J34 (20 December 2016). The eighth is L98 (Luna), struck by a tug's propeller on 10 March 2006; officers recovered fragments of an orca. These are the first Southern Residents recorded as `dead`. The death years are unchanged.
 - **K37's and L105's births now give the month**, from Orca Network: January 2004 and October 2004.
@@ -17,6 +18,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 
 ### Design
 - **`bin/validate.py` now refuses an animal whose `alive` rows all start in a different year from its birth.** Correcting a birth year without adding an `alive` row is what caused [#75](https://github.com/salish-sea/animals/issues/75).
+- **The NOAA import leaves J55's mother out.** `bin/import_srkw.py` adds any mother that the census file names and the register lacks, so it would have put J37 back. It now has a list of calves whose mother is not settled, and says so when it runs.
 
 ## 2026.12.2 — 2026-12-14
 
