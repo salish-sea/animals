@@ -16,6 +16,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 - **K37's and L105's births now give the month**, from Orca Network: January 2004 and October 2004.
 - **J55 was born in January 2016, not 2015, and two death years move**: L2's from 2013 to 2012 and L101's from 2007 to 2008. All three follow Orca Network, and the Center for Whale Research's own data, as tabulated in [Ogilvie (2019)](https://wild4whalesfoundation.org/wp-content/uploads/2022/02/Mika-Ogilvie-Thesis-2019.pdf), agree.
 - **Five death years stay as NOAA gives them, although Orca Network's page gives the next year**: K31 (2005), K32 (2000), L58 (2002), L99 (2000) and L104 (2006). The Center for Whale Research's data agree with NOAA on all five.
+- **The Center for Whale Research may now be cited for individual facts from anything it has made public**, such as an encounter report or a press release. Since 2026.12.2 it was only its census releases. Its ID guide, photographs and roster as a whole are still not taken. No other row changes.
 
 ### Design
 - **`bin/validate.py` now refuses an animal whose `alive` rows all start in a different year from its birth.** Correcting a birth year without adding an `alive` row is what caused [#75](https://github.com/salish-sea/animals/issues/75).
