@@ -28,11 +28,16 @@ the register has no entity for?" — needs a consumer's corpus, which the regist
 not have and should not acquire. That check belongs to the consumer.
 
 Usage:
-    python3 bin/check_crosswalks.py [--strict] [--github] [--offline]
+    python3 bin/check_crosswalks.py [--strict] [--github] [--offline] [--added-since DIR]
 
     --strict   treat drift as an error too (scheduled runs that should shout)
     --github   emit ::warning:: / ::error:: annotations for GitHub Actions
     --offline  skip every network call; only check that identifiers are well-formed
+    --added-since DIR
+               ask only about what this change adds. DIR holds the base revision's
+               mappings.tsv and entities.tsv. What was there before is the weekly run's
+               to check, so a slow or unreachable API cannot fail a change that points
+               at nothing new.
 """
 
 import argparse
@@ -88,10 +93,28 @@ class Finding:
         return f"{line}\n    fix: {self.fix}" if self.fix else line
 
 
-def read_tsv(name: str) -> list[dict[str, str]]:
-    """Read `data/<name>.tsv`. Header row supplies the keys; every value is a string."""
-    with (DATA / f"{name}.tsv").open(newline="", encoding="utf-8") as fh:
+def read_tsv(name: str, folder: Path = DATA) -> list[dict[str, str]]:
+    """Read `<folder>/<name>.tsv`. Header row supplies the keys; every value is a string."""
+    with (folder / f"{name}.tsv").open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def in_base(base: Path | None, name: str, *columns: str) -> set[tuple[str, ...]]:
+    """What the base revision's `<name>.tsv` holds in `columns`; empty without a base.
+
+    Values are kept exactly as written, so that an edit which only adds a space counts as
+    a change, and the row is asked about.
+    """
+    if base is None:
+        return set()
+    return {tuple(r.get(c) or "" for c in columns) for r in read_tsv(name, base)}
+
+
+def say_asking(authority: str, count: int, base: Path | None) -> None:
+    """Say how much is being asked, so that a run with nothing to ask is not read as a full one."""
+    added = " added in this change" if base else ""
+    print(f"asking {authority} about {count} identifier{'' if count == 1 else 's'}{added}",
+          file=sys.stderr, flush=True)
 
 
 def fetch_json(url: str) -> dict:
@@ -106,8 +129,10 @@ def fetch_json(url: str) -> dict:
         return json.load(resp)
 
 
-def check_inaturalist(offline: bool) -> list[Finding]:
+def check_inaturalist(offline: bool, base: Path | None = None) -> list[Finding]:
     """Every `inaturalist.taxon:` object in mappings.tsv, against the iNaturalist API.
+
+    With `base`, only the rows that it does not have, or has under another label.
 
     Three things can be wrong: the id does not resolve; it resolves but is inactive
     (iNaturalist then names its replacement in `current_synonymous_taxon_ids`, so the
@@ -121,6 +146,8 @@ def check_inaturalist(offline: bool) -> list[Finding]:
     # it sits inside, say — and keeping only the last would silently stop checking the
     # others while still reporting success.
     wanted: dict[str, list[dict[str, str]]] = {}
+    columns = ("subject_id", "object_id", "object_label")
+    before = in_base(base, "mappings", *columns)
 
     for row in read_tsv("mappings"):
         obj = row["object_id"]
@@ -134,9 +161,14 @@ def check_inaturalist(offline: bool) -> list[Finding]:
                 "iNaturalist taxon identifiers are integers.",
             ))
             continue
+        if tuple(row.get(c) or "" for c in columns) in before:
+            continue
         wanted.setdefault(taxon_id, []).append(row)
 
-    if offline or not wanted:
+    if offline:
+        return findings
+    say_asking("iNaturalist", len(wanted), base)
+    if not wanted:
         return findings
 
     ids = sorted(wanted)
@@ -197,8 +229,11 @@ def check_inaturalist(offline: bool) -> list[Finding]:
     return findings
 
 
-def check_ncbi(offline: bool) -> list[Finding]:
+def check_ncbi(offline: bool, base: Path | None = None) -> list[Finding]:
     """Every `NCBITaxon:` id in entities.tsv, against the Ontology Lookup Service.
+
+    With `base`, only the ids that no entity there has. A new whale of a species the
+    register already points at adds nothing to ask.
 
     ADR-0008 delegates species identity to NCBI, so a `taxon_id` that has been merged
     or withdrawn silently detaches an entity from the authority it claims to reference.
@@ -206,6 +241,7 @@ def check_ncbi(offline: bool) -> list[Finding]:
     """
     findings: list[Finding] = []
     wanted: list[tuple[str, str, str]] = []
+    before = in_base(base, "entities", "taxon_id")
 
     for row in read_tsv("entities"):
         raw = (row.get("taxon_id") or "").strip()
@@ -218,6 +254,8 @@ def check_ncbi(offline: bool) -> list[Finding]:
                 "ADR-0008 fixes the authority as NCBI; use NCBITaxon:<id>.",
             ))
             continue
+        if (row["taxon_id"],) in before:
+            continue
         wanted.append((row["entity_id"], raw, row.get("label", "")))
 
     if offline:
@@ -228,6 +266,7 @@ def check_ncbi(offline: bool) -> list[Finding]:
     by_curie: dict[str, list[tuple[str, str]]] = {}
     for entity_id, curie, label in wanted:
         by_curie.setdefault(curie, []).append((entity_id, label))
+    say_asking("NCBITaxon", len(by_curie), base)
 
     for curie, holders in sorted(by_curie.items()):
         iri = f"http://purl.obolibrary.org/obo/NCBITaxon_{curie.split(':', 1)[1]}"
@@ -264,21 +303,17 @@ def check_ncbi(offline: bool) -> list[Finding]:
     return findings
 
 
-def check_new_mappings(base_file: Path) -> list[Finding]:
-    """Mappings added since `base_file` must not already be inactive.
+def check_new_mappings(base: Path) -> list[Finding]:
+    """Mappings added since the base revision must not already be inactive.
 
     Drift is forgiven because upstream moved after we wrote the row. A mapping that is
     stale on the day it is added is a different thing, and a pull request is the
-    cheapest place to catch it. Callers pass the base branch's mappings.tsv; anything
-    here that is also in the drift findings is upgraded from drift to bad.
+    cheapest place to catch it. Callers pass the folder that holds the base branch's
+    mappings.tsv; anything here that is also in the drift findings is upgraded from
+    drift to bad.
     """
-    with base_file.open(newline="", encoding="utf-8") as fh:
-        base = {(r["subject_id"], r["object_id"]) for r in csv.DictReader(fh, delimiter="\t")}
-    added = {
-        (r["subject_id"], r["object_id"])
-        for r in read_tsv("mappings")
-        if (r["subject_id"], r["object_id"]) not in base
-    }
+    added = in_base(DATA, "mappings", "subject_id", "object_id") - in_base(
+        base, "mappings", "subject_id", "object_id")
     return [Finding("added", f"{s} -> {o}", "added in this change") for s, o in sorted(added)]
 
 
@@ -291,14 +326,20 @@ def main() -> int:
                         help="emit GitHub Actions annotations")
     parser.add_argument("--offline", action="store_true",
                         help="skip network calls; check identifier syntax only")
-    parser.add_argument("--added-since", type=Path, metavar="FILE",
-                        help="path to the base revision's mappings.tsv; drift on a "
-                             "mapping added since then is an error rather than a warning")
+    parser.add_argument("--added-since", type=Path, metavar="DIR",
+                        help="folder with the base revision's mappings.tsv and "
+                             "entities.tsv; ask only about what was added since, and "
+                             "make drift on an added mapping an error")
     args = parser.parse_args()
+    base = args.added_since
+    if base:
+        for name in ("mappings.tsv", "entities.tsv"):
+            if not (base / name).is_file():
+                parser.error(f"--added-since: {base} has no {name}")
 
-    findings = check_inaturalist(args.offline) + check_ncbi(args.offline)
+    findings = check_inaturalist(args.offline, base) + check_ncbi(args.offline, base)
 
-    if args.added_since and args.added_since.exists():
+    if base:
         added = {f.subject for f in check_new_mappings(args.added_since)}
         for finding in findings:
             if finding.kind == "drift" and finding.subject in added:
