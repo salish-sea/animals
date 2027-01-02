@@ -17,6 +17,10 @@
 
 - **J55 has no recorded mother.** NOAA's file names J37, and judgement 6 below would have kept her with a note. Orca Network says J14, J37 or J40, and Ogilvie (2019) says the mother was not identified with certainty, so the register names none. J55 is placed in `J14s`, the smallest line that holds all three, by a curated row that the import leaves alone. The import has a list of calves like this one and does not add the mother that the file names.
 
+*Amended 2027-01-01:*
+
+- **CWR is a cleared source for individual facts from anything it has made public,** not only from its census releases as decided on 2026-12-11. A calf's age, and the first word about its mother, usually come months before the census, in an encounter report, a press release or a newspaper that quotes CWR. Its ID guide, photographs and roster as a whole are still not taken.
+
 ## Context
 
 The register's Southern Residents are illustrative. There are five individuals (J17, J35, J50, J57, L87), two matrilines (J17s, L32s) and the three pods, all `SEED`, and `sources.tsv` says every `SEED` row "must be replaced or confirmed by a curator before first release". Some of them are already wrong: J17 is recorded as alive.
