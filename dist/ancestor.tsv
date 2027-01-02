@@ -4337,8 +4337,10 @@ SSA:0020224	SSA:0000010	3	Southern Resident	group	community
 SSA:0020224	SSA:0000011	2	J clan	group	clan
 SSA:0020224	SSA:0000020	1	J pod	group	pod
 SSA:0020224	SSA:0000900	5	Orcinus orca	taxon	
-SSA:0020225	SSA:0000003	4	Resident	group	ecotype
-SSA:0020225	SSA:0000010	3	Southern Resident	group	community
-SSA:0020225	SSA:0000011	2	J clan	group	clan
-SSA:0020225	SSA:0000022	1	L pod	group	pod
-SSA:0020225	SSA:0000900	5	Orcinus orca	taxon	
+SSA:0020225	SSA:0000003	6	Resident	group	ecotype
+SSA:0020225	SSA:0000010	5	Southern Resident	group	community
+SSA:0020225	SSA:0000011	4	J clan	group	clan
+SSA:0020225	SSA:0000022	3	L pod	group	pod
+SSA:0020225	SSA:0000900	7	Orcinus orca	taxon	
+SSA:0020225	SSA:0003035	2	L4s	group	matriline
+SSA:0020225	SSA:0003054	1	L55s	group	matriline
