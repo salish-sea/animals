@@ -22,6 +22,7 @@ Entries that affect consumers — new, deprecated, or renamed identifiers — be
 ### Design
 - **`bin/validate.py` now refuses an animal whose `alive` rows all start in a different year from its birth.** Correcting a birth year without adding an `alive` row is what caused [#75](https://github.com/salish-sea/animals/issues/75).
 - **The NOAA import leaves J55's mother out.** `bin/import_srkw.py` adds any mother that the census file names and the register lacks, so it would have put J37 back. It now has a list of calves whose mother is not settled, and says so when it runs.
+- **On a pull request, `bin/check_crosswalks.py` now asks only about the identifiers the change adds.** It used to ask about all of them, so a slow Ontology Lookup Service failed [#82](https://github.com/salish-sea/animals/pull/82), which had only edited a note. The weekly run still asks about every one. `--added-since` takes a folder that holds the base revision's `mappings.tsv` and `entities.tsv`, where it took one file.
 
 ## 2026.12.2 — 2026-12-14
 

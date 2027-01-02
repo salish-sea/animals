@@ -80,7 +80,8 @@ bin/validate.py Loads data/ into SQLite built from schema.sql — the build is t
                 validation — then runs the graph checks SQL can't state.
 bin/check_crosswalks.py
                 Asks iNaturalist and NCBI whether the identifiers we point at
-                still mean what we recorded. Weekly, and on any PR touching them.
+                still mean what we recorded. Weekly for all of them, and on a PR
+                for those it adds.
 bin/import_taxonomy.py
                 Fetches NCBI's lineage for every taxon we point at and writes
                 data/taxonomic_parent.tsv. Nothing else may write that file: it is

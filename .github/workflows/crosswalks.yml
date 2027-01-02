@@ -44,12 +44,13 @@ jobs:
           # one of the trigger paths is the checker itself. Leaving a token in
           # .git/config would put it within reach of the code being reviewed.
           persist-credentials: false
-          # Comparing against the base branch's mappings.tsv is what tells
+          # Comparing against the base branch's files is what tells
           # "added in this change" from "was already there".
           fetch-depth: 0
 
-      # A pull request may only add mappings that are live today. Drift on a row that
-      # predates the change is still reported, but does not fail the build.
+      # A pull request may only add mappings that are live today. What predates the
+      # change is the scheduled run's to check, and is not asked about here: a slow
+      # Ontology Lookup Service once failed a pull request that had only edited a note.
       - name: Check crosswalks
         env:
           # Through the environment, not interpolated into the script: a ref name is
@@ -57,8 +58,11 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           git fetch --quiet origin "$BASE_REF"
-          git show "origin/$BASE_REF:data/mappings.tsv" > /tmp/base-mappings.tsv
-          python3 bin/check_crosswalks.py --github --added-since /tmp/base-mappings.tsv
+          mkdir /tmp/base
+          for file in mappings.tsv entities.tsv; do
+            git show "origin/$BASE_REF:data/$file" > "/tmp/base/$file"
+          done
+          python3 bin/check_crosswalks.py --github --added-since /tmp/base
 
   scheduled:
     if: github.event_name != 'pull_request'
