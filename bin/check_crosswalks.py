@@ -100,10 +100,14 @@ def read_tsv(name: str, folder: Path = DATA) -> list[dict[str, str]]:
 
 
 def in_base(base: Path | None, name: str, *columns: str) -> set[tuple[str, ...]]:
-    """What the base revision's `<name>.tsv` holds in `columns`; empty without a base."""
+    """What the base revision's `<name>.tsv` holds in `columns`; empty without a base.
+
+    Values are kept exactly as written, so that an edit which only adds a space counts as
+    a change, and the row is asked about.
+    """
     if base is None:
         return set()
-    return {tuple((r.get(c) or "").strip() for c in columns) for r in read_tsv(name, base)}
+    return {tuple(r.get(c) or "" for c in columns) for r in read_tsv(name, base)}
 
 
 def say_asking(authority: str, count: int, base: Path | None) -> None:
@@ -157,7 +161,7 @@ def check_inaturalist(offline: bool, base: Path | None = None) -> list[Finding]:
                 "iNaturalist taxon identifiers are integers.",
             ))
             continue
-        if tuple((row.get(c) or "").strip() for c in columns) in before:
+        if tuple(row.get(c) or "" for c in columns) in before:
             continue
         wanted.setdefault(taxon_id, []).append(row)
 
@@ -250,7 +254,7 @@ def check_ncbi(offline: bool, base: Path | None = None) -> list[Finding]:
                 "ADR-0008 fixes the authority as NCBI; use NCBITaxon:<id>.",
             ))
             continue
-        if (raw,) in before:
+        if (row["taxon_id"],) in before:
             continue
         wanted.append((row["entity_id"], raw, row.get("label", "")))
 
